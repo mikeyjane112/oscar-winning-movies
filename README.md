@@ -6,9 +6,10 @@ A dark, cinematic, gold-and-black editorial archive of every Best Picture winner
 
 ## Features
 - Editorial hero with fanned era posters, winners ticker, latest-winner feature
+- Browse by Category: 12 genre cards, 11 era (decade) cards and 4 hand-picked collections (The 11-Oscar Club, The Big Five Sweeps, Firsts & Onlys, Repeat Winners) — every card filters the archive live, with a clear-all banner
 - By the Numbers stats computed from the data, Essentials picks
 - Ivory catalogue archive in decade chapters, search, decade + genre filters, sorting, watchlist
-- Film-page detail modal, Surprise Me picker
+- Film-page detail modal, Surprise Me picker — director and genre in the modal are clickable and jump to the filtered archive
 
 ## Run locally
 Open `index.html` in a browser — single static file, no build step.

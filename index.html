@@ -147,6 +147,26 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800}
 .decade-labels{display:flex;gap:5px;margin-top:8px}
 .decade-labels span{flex:1;font-size:11px;color:var(--muted-d);text-align:center;letter-spacing:0;font-weight:600;line-height:1.4}
 
+/* ============ Categories ============ */
+.cat-sub{margin-top:54px}
+.cat-sub-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cat-sub-head h3{font-size:clamp(22px,3vw,28px);margin:0;line-height:1.2}
+.cat-sub-head p{color:var(--muted-d);margin:0;font-size:15px;line-height:1.6}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.cat-card{display:block;text-align:left;background:var(--ink-2);border:1px solid var(--line-d2);border-radius:8px;padding:20px;cursor:pointer;color:var(--cream);text-decoration:none;transition:border-color .2s,transform .2s,background .2s;width:100%}
+.cat-card:hover,.cat-card:focus-visible{border-color:var(--gold);transform:translateY(-3px);background:var(--ink-3);outline:none}
+.cat-card .c-count{font-family:"Playfair Display",serif;font-size:32px;color:var(--gold-bright);line-height:1.1}
+.cat-card .c-count small{font-size:15px;color:var(--muted-d);font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cat-card h4{font-family:"Playfair Display",serif;font-size:20px;margin:8px 0 4px;line-height:1.2}
+.cat-card p{color:var(--muted-d);font-size:14px;line-height:1.6;margin:0}
+.cat-card .c-go{display:block;margin-top:12px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.active-filter{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:#fff;border:1px solid var(--gold-deep);border-radius:4px;padding:10px 14px;color:var(--text-l);font-size:14.5px;font-weight:600}
+.active-filter.show{display:flex}
+.active-filter button{border:1px solid var(--line-l);background:var(--text-l);color:var(--paper);border-radius:4px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.chip-link{background:none;border:0;padding:0;color:var(--gold-bright);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit;min-height:0;text-align:left}
+.chip-link:hover{color:#ffd83d}
+
 /* ============ Archive (ivory catalogue) ============ */
 .archive{background:var(--paper);color:var(--text-l);margin-top:96px;padding:80px 0 30px;position:relative}
 .archive .kicker{color:var(--gold-deep)}
@@ -220,6 +240,8 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
 /* ============ Responsive ============ */
 @media(max-width:1020px){
   .film-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid.cols-2{grid-template-columns:repeat(2,1fr)}
   .ess-grid{grid-template-columns:repeat(2,1fr)}
   .numbers{grid-template-columns:repeat(2,1fr)}
   .hero-grid{grid-template-columns:1fr;gap:8px}
@@ -229,6 +251,7 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
   body{font-size:16px}
   .wrap{padding:0 18px}
   .film-grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .cat-grid.cols-2{grid-template-columns:1fr}
   .film h4{font-size:17px}
   .film .f-note{font-size:13.5px;line-height:1.6}
   .poster .p-title{font-size:16px}
@@ -274,6 +297,7 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
   <div class="nav-links">
     <a href="#latest">Latest Winner</a>
     <a href="#essentials">Essentials</a>
+    <a href="#categories">Categories</a>
     <a href="#numbers">By the Numbers</a>
     <a href="#archive">Archive</a>
     <a class="cta" href="#archive">Browse all 98</a>
@@ -344,6 +368,32 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
     <div class="numbers rv" id="numbersGrid"></div>
   </section>
 
+  <!-- ================= CATEGORIES ================= -->
+  <section class="section wrap" id="categories">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Browse by Category</div>
+        <h2>Find your film<br/>by category.</h2>
+      </div>
+      <p>Pick a genre, an era, or a hand-picked collection — every card jumps straight into the archive, already filtered. All counts are live, counted straight from the 98 winners.</p>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>By genre</h3><p>12 genres — from Drama's 43 winners to the lone Sci-Fi champion.</p></div>
+      <div class="cat-grid" id="genreCards"></div>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>By era</h3><p>Every decade, from the silent 1920s to the 2020s.</p></div>
+      <div class="cat-grid" id="eraCards"></div>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>Collections</h3><p>Hand-picked lists — the record-holders, the sweeps, the firsts, and the repeat winners.</p></div>
+      <div class="cat-grid cols-2" id="collectionCards"></div>
+    </div>
+  </section>
+
   <!-- ================= ARCHIVE ================= -->
   <section class="archive grain" id="archive">
     <div class="wrap">
@@ -352,7 +402,7 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
           <div class="kicker">The Complete Archive</div>
           <h2>All 98 winners,<br/>by decade.</h2>
         </div>
-        <p>Search by title or director, narrow it by decade or genre, and keep a watchlist with the heart. Select any poster for the full entry; every film links to its exact IMDb title page.</p>
+        <p>Search by title or director, narrow it by decade or genre, and keep a watchlist with the heart. Or start from a category above — genre, era, or a hand-picked collection. Select any poster for the full entry; every film links to its exact IMDb title page.</p>
       </div>
 
       <div class="controls">
@@ -373,6 +423,7 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
         </div>
         <div class="tags" id="decadeTags"></div>
         <div class="tags" id="genreTags"></div>
+        <div class="active-filter" id="activeFilter"><span id="activeFilterText"></span><button id="clearFilters" type="button">Clear all filters ×</button></div>
       </div>
 
       <div class="result-line"><span id="countLine"></span><span>Posters are original typographic artwork in the style of each era.</span></div>
@@ -634,6 +685,97 @@ document.querySelectorAll("#essGrid .rv").forEach(el=>rio.observe(el));
 </script>
 
 <script>
+/* ---------- Categories: genre, era & collections ---------- */
+let collectionFilter=null; /* {id, title, tts:[...]} or null */
+const COLLECTIONS=[
+ {id:"eleven",title:"The 11-Oscar Club",blurb:"The only three films ever to win 11 Academy Awards — the all-time record haul, still unbroken.",tts:["tt0052618","tt0120338","tt0167260"]},
+ {id:"bigfive",title:"The Big Five Sweeps",blurb:"The only three winners to sweep Picture, Director, Actor, Actress and Screenplay in the same night.",tts:["tt0025316","tt0073486","tt0102926"]},
+ {id:"firsts",title:"Firsts & Onlys",blurb:"The first winner, the first talkie, the first British film, the only X-rated winner, the first non-English winner — and the silent comeback 84 years later.",tts:["tt0018578","tt0019729","tt0040416","tt0064665","tt6751668","tt1655442"]},
+ {id:"repeat",title:"Repeat Winners",blurb:"Every film by a director who won Best Picture more than once — William Wyler's three, plus eleven directors who did it twice.",tts:["tt0035093","tt0036868","tt0052618","tt0105695","tt0405159","tt0073486","tt0086879","tt0068646","tt0071562","tt0045793","tt0060665","tt0055614","tt0059742","tt0050212","tt0056172","tt0037884","tt0053604","tt0043278","tt0051658","tt0039416","tt0047296","tt0025316","tt0030993","tt0023876","tt0026752"]}
+];
+const ERA_NOTES={
+ "2020s":"Streaming-era winners and a return to big theatrical swings.",
+ "2010s":"The decade the award went global — and genre-fluid.",
+ "2000s":"Epics, musicals and the last of the studio blockbusters.",
+ "1990s":"Prestige at its peak: literary adaptations and sweeping epics.",
+ "1980s":"Big-canvas biopics and literary dramas dominate.",
+ "1970s":"New Hollywood — directors' cinema, morally grey and electric.",
+ "1960s":"Musicals and epics share the stage with sharper social dramas.",
+ "1950s":"Technicolor spectacle alongside intimate post-war stories.",
+ "1940s":"War, homecoming and noir shadows.",
+ "1930s":"The studio system finds its voice — screwball, spectacle, prestige.",
+ "1920s":"Two winners, two revolutions: the silent epic and the talkie."
+};
+function scrollToArchive(){const el=document.getElementById("archive"); if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth"})}
+function syncTags(){
+  document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.d===decadeFilter));
+  document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.g===genreFilter));
+}
+function applyGenre(g){
+  collectionFilter=null; genreFilter=g; decadeFilter="all";
+  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
+}
+function applyDecade(d){
+  collectionFilter=null; decadeFilter=d; genreFilter="all";
+  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
+}
+function applyCollection(id){
+  const c=COLLECTIONS.find(x=>x.id===id); if(!c)return;
+  collectionFilter=c; genreFilter="all"; decadeFilter="all";
+  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
+}
+function clearAllFilters(){
+  collectionFilter=null; genreFilter="all"; decadeFilter="all";
+  $("#q").value=""; $("#view").value="all"; $("#sort").value="new"; syncTags(); render();
+}
+document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
+
+/* Genre cards — counts computed from the archive data */
+(function(){
+  const counts={};
+  data.forEach(m=>{counts[m.genre]=(counts[m.genre]||0)+1});
+  const genres=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  $("#genreCards").innerHTML=genres.map(g=>{
+    const ex=data.find(m=>m.genre===g);
+    return `<button class="cat-card" type="button" data-cat-genre="${g}">
+      <span class="c-count">${counts[g]} <small>winner${counts[g]===1?"":"s"}</small></span>
+      <h4>${g}</h4><p>e.g. ${ex.title} (${ex.year})</p>
+      <span class="c-go">Browse ${g} →</span></button>`;
+  }).join("");
+  $("#genreCards").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat-genre]"); if(b)applyGenre(b.dataset.catGenre);
+  });
+})();
+
+/* Era cards — counts computed from the archive data */
+(function(){
+  const counts={};
+  data.forEach(m=>{const d=decadeOf(m.year); counts[d]=(counts[d]||0)+1});
+  const decades=Object.keys(counts).sort((a,b)=>parseInt(b)-parseInt(a));
+  $("#eraCards").innerHTML=decades.map(d=>`
+    <button class="cat-card" type="button" data-cat-decade="${d}">
+      <span class="c-count">${counts[d]} <small>winner${counts[d]===1?"":"s"}</small></span>
+      <h4>The ${d}</h4><p>${ERA_NOTES[d]||""}</p>
+      <span class="c-go">Browse the ${d} →</span></button>`).join("");
+  $("#eraCards").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat-decade]"); if(b)applyDecade(b.dataset.catDecade);
+  });
+})();
+
+/* Collection cards */
+(function(){
+  $("#collectionCards").innerHTML=COLLECTIONS.map(c=>`
+    <button class="cat-card" type="button" data-cat-collection="${c.id}">
+      <span class="c-count">${c.tts.length} <small>film${c.tts.length===1?"":"s"}</small></span>
+      <h4>${c.title}</h4><p>${c.blurb}</p>
+      <span class="c-go">View the collection →</span></button>`).join("");
+  $("#collectionCards").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat-collection]"); if(b)applyCollection(b.dataset.catCollection);
+  });
+})();
+</script>
+
+<script>
 /* ---------- Archive: filters + decade chapters ---------- */
 const favs=new Set();
 let decadeFilter="all", genreFilter="all";
@@ -656,12 +798,14 @@ const GENRES=["all"].concat(Array.from(new Set(data.map(m=>m.genre))).sort());
 $("#genreTags").innerHTML=`<span class="t-label">Genre</span>`+GENRES.map(g=>`<button class="tag-btn${g==="all"?" active":""}" data-g="${g}" type="button">${g==="all"?"All":g}</button>`).join("");
 $("#decadeTags").addEventListener("click",e=>{
   const b=e.target.closest("[data-d]"); if(!b)return;
+  collectionFilter=null;
   decadeFilter=b.dataset.d;
   document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p===b));
   render();
 });
 $("#genreTags").addEventListener("click",e=>{
   const b=e.target.closest("[data-g]"); if(!b)return;
+  collectionFilter=null;
   genreFilter=b.dataset.g;
   document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p===b));
   render();
@@ -684,6 +828,7 @@ function render(){
   const q=$("#q").value.trim().toLowerCase();
   const sort=$("#sort").value, view=$("#view").value;
   let list=data.filter(m=>{
+    if(collectionFilter&&!collectionFilter.tts.includes(m.tt))return false;
     if(decadeFilter!=="all"&&decadeOf(m.year)!==decadeFilter)return false;
     if(genreFilter!=="all"&&m.genre!==genreFilter)return false;
     if(view==="fav"&&!favs.has(m.tt))return false;
@@ -693,7 +838,18 @@ function render(){
   if(sort==="new")list.sort((a,b)=>b.year-a.year);
   if(sort==="old")list.sort((a,b)=>a.year-b.year);
   if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
-  $("#countLine").innerHTML=`Showing <strong>${list.length}</strong> of ${data.length} winners${view==="fav"?" in your watchlist":""}${genreFilter!=="all"?" · "+genreFilter:""}${decadeFilter!=="all"?" · "+decadeFilter:""}`;
+  $("#countLine").innerHTML=`Showing <strong>${list.length}</strong> of ${data.length} winners${collectionFilter?" · "+collectionFilter.title:""}${view==="fav"?" in your watchlist":""}${genreFilter!=="all"?" · "+genreFilter:""}${decadeFilter!=="all"?" · "+decadeFilter:""}`;
+  const active=collectionFilter||genreFilter!=="all"||decadeFilter!=="all"||view==="fav"||q;
+  $("#activeFilter").classList.toggle("show",!!active);
+  if(active){
+    const parts=[];
+    if(collectionFilter)parts.push(collectionFilter.title);
+    if(genreFilter!=="all")parts.push(genreFilter);
+    if(decadeFilter!=="all")parts.push(decadeFilter);
+    if(view==="fav")parts.push("watchlist");
+    if(q)parts.push("“"+q+"”");
+    $("#activeFilterText").textContent="Filtered: "+parts.join(" · ");
+  }
   if(!list.length){
     $("#chapters").innerHTML=`<div class="empty" style="margin-top:30px"><h4>Nothing matches</h4><p>Try a different search, or clear the decade and genre filters.</p></div>`;
     return;
@@ -734,8 +890,8 @@ function openModal(tt){
         <p>${m.note}</p>
         <table class="m-table">
           <tr><td>Film year</td><td>${m.year}</td></tr>
-          <tr><td>Director</td><td>${m.director}</td></tr>
-          <tr><td>Genre</td><td>${m.genre}</td></tr>
+          <tr><td>Director</td><td><button class="chip-link" data-director="${m.director}" type="button">${m.director}</button></td></tr>
+          <tr><td>Genre</td><td><button class="chip-link" data-genre="${m.genre}" type="button">${m.genre}</button></td></tr>
           <tr><td>Era</td><td>The ${decadeOf(m.year)}</td></tr>
           <tr><td>Ceremony</td><td>${ord(m.ceremony)} Academy Awards</td></tr>
         </table>
@@ -754,10 +910,17 @@ function closeModal(){$("#modal").classList.remove("open");document.body.style.o
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]"); if(b)openModal(b.dataset.open)});
+/* Modal chips: genre / director jump to the filtered archive */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-genre]"); if(g){closeModal(); applyGenre(g.dataset.genre); return;}
+  const d=e.target.closest("[data-director]");
+  if(d){closeModal(); collectionFilter=null; genreFilter="all"; decadeFilter="all"; $("#view").value="all"; $("#q").value=d.dataset.director; syncTags(); render(); scrollToArchive();}
+});
 
 /* ---------- Surprise me ---------- */
 $("#randomBtn").addEventListener("click",()=>{
   const m=data[Math.floor(Math.random()*data.length)];
+  collectionFilter=null;
   decadeFilter="all"; genreFilter="all"; $("#q").value=""; $("#view").value="all";
   document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.d==="all"));
   document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.g==="all"));
