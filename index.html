@@ -4,327 +4,51 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#12100c"/>
+<meta name="description" content="Every Best Picture winner from Wings (1927) to One Battle After Another (2025) — browse by genre, era or collection, with IMDb links."/>
 <link rel="icon" href="data:,"/>
 <title>Oscar Winning Movies — Every Best Picture Winner, 1927–2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* ============ Design system ============ */
-:root{
-  --ink:#12100c; --ink-2:#1a1712; --ink-3:#221e16;
-  --paper:#f3eee0; --paper-2:#eae3cf; --paper-card:#faf7ec;
-  --gold:#c39a2b; --gold-bright:#e9c46a; --gold-deep:#8f6d1a;
-  --cream:#f6f1e2; --muted-d:#cfc4a6; --muted-d2:#b3a888;
-  --text-l:#1d1a13; --muted-l:#4c4433; --muted-l2:#635a44;
-  --line-d:rgba(233,196,106,.18); --line-d2:rgba(243,238,224,.09);
-  --line-l:rgba(29,26,19,.14); --line-l2:rgba(29,26,19,.08);
-  --red:#8c1d2f;
-  --r:6px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--cream);font-family:Archivo,system-ui,sans-serif;font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit}
-button,select,input{font:inherit;min-height:44px}
-::selection{background:var(--gold);color:#141005}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800}
-.grain{position:relative}
-.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wrap{width:min(1200px,100%);margin:0 auto;padding:0 24px}
-.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold);line-height:1.5}
-.kicker .n{color:var(--muted-d2);font-weight:600;letter-spacing:.1em}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-
-/* ============ Nav ============ */
-.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;background:rgba(18,16,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d2)}
-.wordmark{font-family:"Playfair Display",serif;font-weight:800;font-size:20px;letter-spacing:.01em;text-decoration:none}
-.wordmark i{font-style:normal;color:var(--gold)}
-.nav-links{display:flex;gap:2px;align-items:center}
-.nav-links a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;padding:10px 13px;color:var(--muted-d);border-radius:4px}
-.nav-links a:hover{color:var(--cream)}
-.nav-links a.cta{border:1px solid var(--gold);color:var(--gold-bright);margin-left:8px;font-weight:700}
-.nav-links a.cta:hover{background:var(--gold);color:#171204}
-
-/* ============ Hero ============ */
-.hero{position:relative;padding:152px 0 72px;overflow:hidden;background:radial-gradient(1100px 480px at 78% -10%,rgba(195,154,43,.13),transparent 60%),var(--ink)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:2}
-.hero .rule{width:56px;height:2px;background:var(--gold);margin:22px 0}
-.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;margin:0;letter-spacing:0}
-.hero h1 em{font-style:italic;font-weight:700;color:var(--gold-bright)}
-.hero p.lead{color:#ece5d0;font-size:clamp(16.5px,2vw,19px);line-height:1.7;margin:0;max-width:560px;font-weight:500}
-.hero p.lead b{color:var(--cream)}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:4px;padding:14px 22px;font-size:14px;letter-spacing:.02em;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;background:none;color:var(--cream)}
-.btn-gold{background:var(--gold);color:#171204}
-.btn-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
-.btn-line{border-color:rgba(243,238,224,.3)}
-.btn-line:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:48px;border-top:1px solid var(--line-d2);max-width:600px;padding-top:18px}
-.hstat{min-width:0}
-.hstat strong{font-family:"Playfair Display",serif;font-size:32px;display:block;line-height:1.1;color:var(--cream);white-space:nowrap}
-.hstat strong.years{font-size:clamp(24px,4.5vw,32px)}
-.hstat span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d);font-weight:700;display:block;margin-top:6px}
-
-/* Poster fan (Card Fan Carousel, recreated) */
-.fan{position:relative;height:430px;perspective:1200px}
-.fan .poster{position:absolute;left:50%;top:50%;width:216px;margin:-162px 0 0 -108px;transition:transform .55s cubic-bezier(.22,.9,.3,1),box-shadow .55s;box-shadow:0 24px 50px rgba(0,0,0,.55)}
-.fan .poster:nth-child(1){transform:rotate(-14deg) translateX(-118px) translateY(14px)}
-.fan .poster:nth-child(2){transform:rotate(-7deg) translateX(-58px) translateY(-4px)}
-.fan .poster:nth-child(3){transform:rotate(0deg) translateY(-14px);z-index:3}
-.fan .poster:nth-child(4){transform:rotate(7deg) translateX(58px) translateY(-4px)}
-.fan .poster:nth-child(5){transform:rotate(14deg) translateX(118px) translateY(14px)}
-.fan:hover .poster:nth-child(1){transform:rotate(-19deg) translateX(-168px) translateY(22px)}
-.fan:hover .poster:nth-child(2){transform:rotate(-9deg) translateX(-84px) translateY(-8px)}
-.fan:hover .poster:nth-child(4){transform:rotate(9deg) translateX(84px) translateY(-8px)}
-.fan:hover .poster:nth-child(5){transform:rotate(19deg) translateX(168px) translateY(22px)}
-.fan-cap{text-align:center;color:var(--muted-d);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:18px;line-height:1.5}
-
-/* Poster artwork — era duotones, flat colour, designed type */
-.poster{aspect-ratio:2/3;border-radius:3px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;position:relative;overflow:hidden;color:var(--pc,#f0e6cf);background:var(--pb,#262019)}
-.poster:before{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.35;pointer-events:none}
-.poster:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.09),transparent 55%),radial-gradient(120% 100% at 50% 115%,rgba(0,0,0,.35),transparent 55%);pointer-events:none}
-.poster .p-top{font-size:9.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;opacity:.95;line-height:1.5}
-.poster .p-title{font-family:"Playfair Display",serif;font-weight:800;font-size:21px;line-height:1.14;margin:8px 0 6px;overflow-wrap:break-word}
-.poster .p-dir{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.92;font-weight:600;line-height:1.5}
-.poster .p-year{font-family:"Playfair Display",serif;font-size:15px;font-weight:700;letter-spacing:.18em}
-.poster .p-mid{padding:0 2px}
-
-/* ============ Ticker (Infinite Slider) ============ */
-.ticker{border-block:1px solid var(--line-d2);background:#0c0a07;overflow:hidden;padding:13px 0;position:relative}
-.ticker-track{display:flex;width:max-content;animation:tick 60s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-d);padding:0 16px;white-space:nowrap;font-weight:600}
-.ticker-track span b{color:var(--gold);font-weight:600}
-.ticker-track span i{font-style:normal;color:var(--muted-d2);padding-left:10px}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* ============ Sections (dark) ============ */
-.section{padding:88px 0 8px;scroll-margin-top:84px}
-#archive{scroll-margin-top:72px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.1;margin:12px 0 0}
-.sec-head p{color:var(--muted-d);max-width:520px;line-height:1.7;margin:0;font-size:16px}
-
-/* Latest winner — glowing gold border (Glowing Effect, recreated) */
-.spotlight-panel{margin-top:36px;position:relative;border-radius:10px;padding:1px;background:conic-gradient(from var(--ang,0deg),rgba(195,154,43,.06),rgba(233,196,106,.75),rgba(195,154,43,.06),rgba(233,196,106,.4),rgba(195,154,43,.06));animation:spin-border 7s linear infinite}
-@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes spin-border{to{--ang:360deg}}
-.spotlight-inner{background:linear-gradient(150deg,#1e1a12,#100e09 65%);border-radius:9px;padding:40px;display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center}
-.spotlight-inner .poster{box-shadow:0 24px 48px rgba(0,0,0,.5)}
-.spotlight-copy .yr{font-family:"Playfair Display",serif;font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:700;line-height:1.5}
-.spotlight-copy h3{font-size:clamp(32px,4.6vw,50px);margin:10px 0 12px;line-height:1.08}
-.spotlight-copy p{color:#e6dec6;line-height:1.75;margin:0 0 10px;max-width:640px;font-size:16.5px}
-.spotlight-copy p.dim{color:var(--muted-d);font-size:15.5px}
-.meta-row{display:flex;gap:26px;flex-wrap:wrap;margin:20px 0 26px}
-.meta-row div span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);font-weight:700;margin-bottom:5px}
-.meta-row div strong{font-size:16px;font-weight:700}
-.imdb-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#f5c518;color:#141005;font-weight:800;border-radius:4px;padding:13px 20px;font-size:14px;transition:background .2s,transform .2s}
-.imdb-btn:hover{background:#ffd83d;transform:translateY(-1px)}
-.imdb-btn .bdg{background:#141005;color:#f5c518;border-radius:3px;padding:2px 6px;font-size:11px;letter-spacing:.05em}
-
-/* Essentials row */
-.ess-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
-.ess{text-decoration:none;display:block}
-.ess .poster{transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 14px 30px rgba(0,0,0,.4)}
-.ess:hover .poster{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 44px rgba(0,0,0,.55)}
-.ess h4{font-family:"Playfair Display",serif;font-size:20px;margin:14px 0 4px;line-height:1.2}
-.ess p{color:var(--muted-d);font-size:14.5px;line-height:1.65;margin:0}
-.ess .e-yr{color:var(--gold);font-size:12.5px;font-weight:800;letter-spacing:.08em}
-
-/* ============ By the numbers (bento, flat hairline cells) ============ */
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d2);border:1px solid var(--line-d2);margin-top:36px}
-.num-cell{background:var(--ink-2);padding:28px 26px;min-height:158px;display:flex;flex-direction:column;justify-content:space-between}
-.num-cell.wide{grid-column:span 2}
-.num-cell strong{font-family:"Playfair Display",serif;font-size:clamp(36px,4.6vw,52px);line-height:1.1;color:var(--cream)}
-.num-cell strong em{font-style:italic;color:var(--gold-bright)}
-.num-cell h4{font-family:Archivo,sans-serif;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--cream);font-weight:800;line-height:1.4}
-.num-cell p{color:var(--muted-d);font-size:15px;line-height:1.65;margin:0}
-.decade-bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:6px}
-.decade-bars i{flex:1;background:var(--gold-deep);display:block;min-height:8px;position:relative}
-.decade-bars i:hover{background:var(--gold-bright)}
-.decade-labels{display:flex;gap:5px;margin-top:8px}
-.decade-labels span{flex:1;font-size:11px;color:var(--muted-d);text-align:center;letter-spacing:0;font-weight:600;line-height:1.4}
-
-/* ============ Categories ============ */
-.cat-sub{margin-top:54px}
-.cat-sub-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.cat-sub-head h3{font-size:clamp(22px,3vw,28px);margin:0;line-height:1.2}
-.cat-sub-head p{color:var(--muted-d);margin:0;font-size:15px;line-height:1.6}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cat-grid.cols-2{grid-template-columns:repeat(2,1fr)}
-.cat-card{display:block;text-align:left;background:var(--ink-2);border:1px solid var(--line-d2);border-radius:8px;padding:20px;cursor:pointer;color:var(--cream);text-decoration:none;transition:border-color .2s,transform .2s,background .2s;width:100%}
-.cat-card:hover,.cat-card:focus-visible{border-color:var(--gold);transform:translateY(-3px);background:var(--ink-3);outline:none}
-.cat-card .c-count{font-family:"Playfair Display",serif;font-size:32px;color:var(--gold-bright);line-height:1.1}
-.cat-card .c-count small{font-size:15px;color:var(--muted-d);font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.cat-card h4{font-family:"Playfair Display",serif;font-size:20px;margin:8px 0 4px;line-height:1.2}
-.cat-card p{color:var(--muted-d);font-size:14px;line-height:1.6;margin:0}
-.cat-card .c-go{display:block;margin-top:12px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.active-filter{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:#fff;border:1px solid var(--gold-deep);border-radius:4px;padding:10px 14px;color:var(--text-l);font-size:14.5px;font-weight:600}
-.active-filter.show{display:flex}
-.active-filter button{border:1px solid var(--line-l);background:var(--text-l);color:var(--paper);border-radius:4px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
-.chip-link{background:none;border:0;padding:0;color:var(--gold-bright);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit;min-height:0;text-align:left}
-.chip-link:hover{color:#ffd83d}
-
-/* ============ Archive (ivory catalogue) ============ */
-.archive{background:var(--paper);color:var(--text-l);margin-top:96px;padding:80px 0 30px;position:relative}
-.archive .kicker{color:var(--gold-deep)}
-.archive h2{color:var(--text-l)}
-.archive .sec-head p{color:var(--muted-l)}
-.controls{position:relative;background:var(--paper-card);border:1px solid var(--line-l);border-radius:8px;padding:18px;margin-top:34px;box-shadow:0 6px 20px rgba(29,26,19,.06);max-width:100%}
-.controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
-.search{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-l);border-radius:4px;padding:0 14px}
-.search svg{flex:0 0 auto;opacity:.6}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text-l);font-size:16px;min-height:48px}
-.search input::placeholder{color:var(--muted-l2)}
-.controls select{background:#fff;color:var(--text-l);border:1px solid var(--line-l);border-radius:4px;padding:0 12px;font-weight:600;cursor:pointer;font-size:15px;min-height:48px;max-width:100%}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;align-items:center;max-width:100%}
-.tags .t-label{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-l);font-weight:800;margin-right:2px;flex:0 0 auto}
-.tag-btn{border:1px solid var(--line-l);background:#fff;color:var(--muted-l);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px;transition:all .18s;white-space:nowrap}
-.tag-btn:hover{border-color:var(--gold-deep);color:var(--text-l)}
-.tag-btn.active{background:var(--text-l);border-color:var(--text-l);color:var(--paper)}
-.result-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 4px;color:var(--muted-l);font-size:15px;line-height:1.6;flex-wrap:wrap}
-.result-line strong{color:var(--text-l)}
-
-/* Decade chapters */
-.chapter{margin-top:44px}
-.chapter-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--text-l);padding-bottom:10px}
-.chapter-head h3{font-size:clamp(26px,3.6vw,36px);margin:0;line-height:1.15}
-.chapter-head .c-note{color:var(--muted-l);font-size:15px;line-height:1.55}
-.chapter-head .c-count{margin-left:auto;font-family:"Playfair Display",serif;font-size:20px;color:var(--gold-deep);white-space:nowrap}
-.film-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;margin-top:26px}
-.film{cursor:pointer;min-width:0}
-.film .poster{box-shadow:0 8px 22px rgba(29,26,19,.18);transition:transform .35s ease,box-shadow .35s ease}
-.film:hover .poster,.film:focus-visible .poster{transform:translateY(-5px);box-shadow:0 18px 34px rgba(29,26,19,.26)}
-.film h4{font-family:"Playfair Display",serif;font-size:20px;line-height:1.2;margin:13px 0 3px;color:var(--text-l);overflow-wrap:break-word}
-.film .f-meta{font-size:13.5px;color:var(--muted-l);font-weight:600;letter-spacing:.01em;line-height:1.5}
-.film .f-note{font-size:14.5px;color:var(--muted-l);line-height:1.65;margin:7px 0 0}
-.film .f-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
-.f-imdb{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:12.5px;color:var(--text-l);border:1px solid var(--line-l);border-radius:4px;padding:9px 13px;background:#fff;transition:all .18s;min-height:38px}
-.f-imdb:hover{border-color:#141005;background:#f5c518}
-.f-imdb .bdg{background:#141005;color:#f5c518;border-radius:3px;padding:1px 5px;font-size:10px}
-.heart{width:38px;height:38px;flex:0 0 38px;min-height:38px;border-radius:4px;border:1px solid var(--line-l);background:#fff;color:var(--muted-l2);font-size:16px;cursor:pointer;line-height:1;transition:all .18s}
-.heart:hover{border-color:var(--red);color:var(--red)}
-.heart.on{color:#fff;background:var(--red);border-color:var(--red)}
-.empty{grid-column:1/-1;text-align:center;padding:52px 20px;border:1px dashed var(--line-l);border-radius:8px;color:var(--muted-l)}
-.empty h4{font-family:"Playfair Display",serif;font-size:24px;color:var(--text-l);margin:0 0 6px}
-.archive-foot{margin-top:70px;border-top:1px solid var(--line-l);padding:26px 0 44px;color:var(--muted-l);font-size:14.5px;line-height:1.7;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.archive-foot a{color:var(--gold-deep);font-weight:700;text-decoration:none}
-.archive-foot a:hover{text-decoration:underline}
-
-/* ============ Footer (dark) ============ */
-footer{background:var(--ink);padding:64px 0 90px}
-footer .f-title{font-family:"Playfair Display",serif;font-size:clamp(28px,4.4vw,42px);margin:12px 0 12px;line-height:1.12}
-footer p{color:var(--muted-d);max-width:600px;line-height:1.75;margin:0 0 26px;font-size:16px}
-footer .fine{border-top:1px solid var(--line-d2);margin-top:44px;padding-top:22px;color:var(--muted-d);font-size:13.5px;line-height:1.8}
-footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
-
-/* ============ Modal — film page ============ */
-.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(8,7,4,.78);padding:14px}
-.modal.open{display:flex}
-.sheet{background:var(--ink-2);border:1px solid var(--line-d);border-radius:12px;width:min(680px,100%);max-height:92svh;overflow:auto;position:relative;animation:up .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes up{from{transform:translateY(26px);opacity:0}}
-.sheet-in{padding:34px}
-.sheet .m-grid{display:grid;grid-template-columns:190px 1fr;gap:30px}
-.sheet h3{font-size:clamp(30px,6vw,42px);margin:8px 0 10px;line-height:1.1}
-.sheet .m-yr{font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:800;text-transform:uppercase;line-height:1.5}
-.sheet p{color:#e6dec6;line-height:1.75;margin:0 0 12px;font-size:16px}
-.m-table{width:100%;border-collapse:collapse;margin:18px 0 24px}
-.m-table td{padding:9px 0;border-bottom:1px solid var(--line-d2);font-size:15.5px;vertical-align:top;line-height:1.5}
-.m-table td:first-child{color:var(--muted-d);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;width:110px;padding-top:12px}
-.close-x{position:absolute;top:12px;right:12px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line-d);background:rgba(0,0,0,.45);color:var(--cream);font-size:16px;cursor:pointer;z-index:2}
-.fav-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(243,238,224,.3);color:var(--cream);border-radius:4px;padding:13px 18px;font-weight:700;font-size:14px;cursor:pointer}
-.fav-btn:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
-
-/* ============ Responsive ============ */
-@media(max-width:1020px){
-  .film-grid{grid-template-columns:repeat(3,1fr)}
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
-  .cat-grid.cols-2{grid-template-columns:repeat(2,1fr)}
-  .ess-grid{grid-template-columns:repeat(2,1fr)}
-  .numbers{grid-template-columns:repeat(2,1fr)}
-  .hero-grid{grid-template-columns:1fr;gap:8px}
-  .fan{height:400px;margin-top:10px}
-}
-@media(max-width:640px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .film-grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}
-  .cat-grid.cols-2{grid-template-columns:1fr}
-  .film h4{font-size:17px}
-  .film .f-note{font-size:13.5px;line-height:1.6}
-  .poster .p-title{font-size:16px}
-  .poster .p-top{font-size:8.5px}
-  .poster .p-dir{font-size:9.5px}
-  .controls{padding:14px}
-  .controls-row{flex-direction:column}
-  .search{flex:1 1 auto;width:100%}
-  .controls select{width:100%}
-  .chapter-head .c-count{margin-left:0}
-  .spotlight-inner{grid-template-columns:1fr;padding:26px}
-  .spotlight-inner .poster{max-width:190px}
-  .sheet .m-grid{grid-template-columns:1fr}
-  .sheet .m-grid .poster{max-width:170px}
-  .nav-links a:not(.cta){display:none}
-  .hero{padding-top:118px}
-  .fan{height:350px}
-  .fan .poster{width:168px;margin:-126px 0 0 -84px}
-  .fan .poster:nth-child(1){transform:rotate(-13deg) translateX(-84px) translateY(12px)}
-  .fan .poster:nth-child(2){transform:rotate(-6deg) translateX(-42px) translateY(-3px)}
-  .fan .poster:nth-child(4){transform:rotate(6deg) translateX(42px) translateY(-3px)}
-  .fan .poster:nth-child(5){transform:rotate(13deg) translateX(84px) translateY(12px)}
-  .fan:hover .poster:nth-child(1){transform:rotate(-16deg) translateX(-108px) translateY(18px)}
-  .fan:hover .poster:nth-child(2){transform:rotate(-8deg) translateX(-54px) translateY(-6px)}
-  .fan:hover .poster:nth-child(4){transform:rotate(8deg) translateX(54px) translateY(-6px)}
-  .fan:hover .poster:nth-child(5){transform:rotate(16deg) translateX(108px) translateY(18px)}
-  .hero-stats{gap:16px 24px}
-  .hstat strong{font-size:28px}
-  .hstat strong.years{font-size:26px}
-}
-@media(prefers-reduced-motion:reduce){
-  .ticker-track,.spotlight-panel{animation:none!important}
-  .rv{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-  .fan .poster,.ess .poster,.film .poster{transition:none}
-}
-</style>
+<link rel="stylesheet" href="styles.css"/>
+<noscript><style>.loader{display:none!important}</style></noscript>
 </head>
 <body>
-
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark">OSCAR<span>&middot;</span>GOLD</div><div class="loader-bar"><i></i></div><div class="loader-note">Rolling the credits&hellip;</div></div></div>
 <nav class="nav">
-  <a class="wordmark" href="#top">OSCAR<i>·</i>GOLD</a>
-  <div class="nav-links">
-    <a href="#latest">Latest Winner</a>
-    <a href="#essentials">Essentials</a>
-    <a href="#categories">Categories</a>
-    <a href="#numbers">By the Numbers</a>
-    <a href="#archive">Archive</a>
-    <a class="cta" href="#archive">Browse all 98</a>
+  <a class="wordmark" href="index.html">OSCAR<i>&middot;</i>GOLD</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-nav="index">Home</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="archive.html?view=fav" data-nav="watchlist">My Watchlist</a>
+    <a class="cta" href="archive.html">Browse all 98</a>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
 <header class="hero grain" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker">The Academy Awards · Best Picture · 1927 — 2025</div>
+      <div class="kicker">The Academy Awards &middot; Best Picture &middot; 1927 &mdash; 2025</div>
       <div class="rule"></div>
       <h1>Every film that ever won <em>Best Picture.</em></h1>
-      <p class="lead" style="margin-top:22px">Ninety-eight winners across ninety-eight ceremonies — from <b>Wings</b>, the silent epic that started it all, to <b>One Battle After Another</b>. Each film with its director, its story, and a straight line to its page on IMDb.</p>
+      <p class="lead" style="margin-top:22px">Ninety-eight winners across ninety-eight ceremonies &mdash; from <b>Wings</b>, the silent epic that started it all, to <b>One Battle After Another</b>. Each film with its director, its story, and a straight line to its page on IMDb.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#archive">Browse the archive</a>
-        <button class="btn btn-line" id="randomBtn" type="button">Surprise me — a random winner</button>
+        <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+        <a class="btn btn-line" href="categories.html">Browse by category</a>
+        <button class="btn btn-line" id="randomBtn" type="button">Surprise me &mdash; a random winner</button>
       </div>
       <div class="hero-stats">
         <div class="hstat"><strong data-count="98">0</strong><span>Winners</span></div>
         <div class="hstat"><strong data-count="98">0</strong><span>Ceremonies</span></div>
-        <div class="hstat"><strong class="years">1927<span style="color:var(--gold)">–</span>2025</strong><span>Years covered</span></div>
+        <div class="hstat"><strong class="years">1927<span style="color:var(--gold)">&ndash;</span>2025</strong><span>Years covered</span></div>
       </div>
     </div>
     <div>
       <div class="fan" id="fan" aria-hidden="true"></div>
-      <div class="fan-cap">Five essentials — hover to fan them out</div>
+      <div class="fan-cap">Five essentials &mdash; hover to fan them out</div>
     </div>
   </div>
 </header>
@@ -332,19 +56,17 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <main>
-  <!-- ================= LATEST WINNER ================= -->
   <section class="section wrap" id="latest">
     <div class="sec-head rv">
       <div>
-        <div class="kicker">The 98th Academy Awards <span class="n">· March 2026</span></div>
+        <div class="kicker">The 98th Academy Awards <span class="n">&middot; March 2026</span></div>
         <h2>The newest name<br/>on the list.</h2>
       </div>
-      <p>The most recent Best Picture winner, crowned at the 98th Academy Awards. Every archive has a latest page — this is it.</p>
+      <p>The most recent Best Picture winner, crowned at the 98th Academy Awards. Every archive has a latest page &mdash; this is it.</p>
     </div>
     <div class="spotlight-panel"><div class="spotlight-inner" id="spotlight"></div></div>
   </section>
 
-  <!-- ================= ESSENTIALS ================= -->
   <section class="section wrap" id="essentials">
     <div class="sec-head rv">
       <div>
@@ -356,281 +78,73 @@ footer .fine a{color:var(--gold);text-decoration:none;font-weight:600}
     <div class="ess-grid" id="essGrid"></div>
   </section>
 
-  <!-- ================= BY THE NUMBERS ================= -->
-  <section class="section wrap" id="numbers">
-    <div class="sec-head rv">
-      <div>
-        <div class="kicker">By the Numbers</div>
-        <h2>98 years,<br/>in short.</h2>
-      </div>
-      <p>Patterns from nearly a century of winners — the directors who kept coming back, the decades that produced the most champions, and the firsts that changed what a winner could be.</p>
-    </div>
-    <div class="numbers rv" id="numbersGrid"></div>
-  </section>
-
-  <!-- ================= CATEGORIES ================= -->
-  <section class="section wrap" id="categories">
+  <section class="section wrap" id="catPreview">
     <div class="sec-head rv">
       <div>
         <div class="kicker">Browse by Category</div>
         <h2>Find your film<br/>by category.</h2>
       </div>
-      <p>Pick a genre, an era, or a hand-picked collection — every card jumps straight into the archive, already filtered. All counts are live, counted straight from the 98 winners.</p>
+      <p>Drama dominates, musicals ruled the early decades, and exactly one science-fiction film has ever won. Pick a genre or a hand-picked collection to jump in.</p>
     </div>
-
     <div class="cat-sub rv">
-      <div class="cat-sub-head"><h3>By genre</h3><p>12 genres — from Drama's 43 winners to the lone Sci-Fi champion.</p></div>
-      <div class="cat-grid" id="genreCards"></div>
+      <div class="cat-sub-head"><h3>Most-won genres</h3><p>The genres the Academy keeps coming back to.</p></div>
+      <div class="cat-grid" id="previewGenres"></div>
     </div>
-
     <div class="cat-sub rv">
-      <div class="cat-sub-head"><h3>By era</h3><p>Every decade, from the silent 1920s to the 2020s.</p></div>
-      <div class="cat-grid" id="eraCards"></div>
+      <div class="cat-sub-head"><h3>Collections</h3><p>Record-holders and sweeps, hand-picked.</p></div>
+      <div class="cat-grid cols-2" id="previewCollections"></div>
     </div>
-
-    <div class="cat-sub rv">
-      <div class="cat-sub-head"><h3>Collections</h3><p>Hand-picked lists — the record-holders, the sweeps, the firsts, and the repeat winners.</p></div>
-      <div class="cat-grid cols-2" id="collectionCards"></div>
-    </div>
+    <div class="rv" style="margin-top:28px"><a class="btn btn-line" href="categories.html">See all categories &rarr;</a></div>
   </section>
 
-  <!-- ================= ARCHIVE ================= -->
-  <section class="archive grain" id="archive">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <div class="kicker">The Complete Archive</div>
-          <h2>All 98 winners,<br/>by decade.</h2>
-        </div>
-        <p>Search by title or director, narrow it by decade or genre, and keep a watchlist with the heart. Or start from a category above — genre, era, or a hand-picked collection. Select any poster for the full entry; every film links to its exact IMDb title page.</p>
+  <section class="section wrap" id="numbers" style="padding-bottom:88px">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">By the Numbers</div>
+        <h2>98 years,<br/>in short.</h2>
       </div>
-
-      <div class="controls">
-        <div class="controls-row">
-          <label class="search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input id="q" type="search" placeholder="Search title or director — try “Lean”, “Parasite”, 1972…" autocomplete="off"/>
-          </label>
-          <select id="sort" aria-label="Sort films">
-            <option value="new">Newest first</option>
-            <option value="old">Oldest first</option>
-            <option value="az">Title A–Z</option>
-          </select>
-          <select id="view" aria-label="View filter">
-            <option value="all">All films</option>
-            <option value="fav">My watchlist</option>
-          </select>
-        </div>
-        <div class="tags" id="decadeTags"></div>
-        <div class="tags" id="genreTags"></div>
-        <div class="active-filter" id="activeFilter"><span id="activeFilterText"></span><button id="clearFilters" type="button">Clear all filters ×</button></div>
-      </div>
-
-      <div class="result-line"><span id="countLine"></span><span>Posters are original typographic artwork in the style of each era.</span></div>
-      <div id="chapters"></div>
-
-      <div class="archive-foot">
-        <div>Winners of the Academy Award for Best Picture, 1st Academy Awards (film year 1927/28) through the 98th (film year 2025).<br/>Ceremony numbers count back from the 98th Academy Awards, held in March 2026.</div>
-        <div>Data: <a href="https://www.oscars.org/oscars" target="_blank" rel="noopener">Academy of Motion Picture Arts and Sciences</a> · IMDb identifiers verified against <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></div>
-      </div>
+      <p>Patterns from nearly a century of winners &mdash; the directors who kept coming back, the decades that produced the most champions, and the firsts that changed what a winner could be.</p>
     </div>
+    <div class="numbers rv" id="numbersGrid"></div>
   </section>
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer class="grain">
   <div class="wrap">
     <div class="kicker">Movie Night</div>
     <div class="f-title">Pick one tonight.<br/>Argue about it tomorrow.</div>
-    <p>Ninety-eight films is roughly two hundred hours of cinema — about one a week for two years. Start with the essentials above, or let the archive surprise you.</p>
-    <a class="btn btn-gold" href="#archive">Back to the archive</a>
+    <p>Ninety-eight films is roughly two hundred hours of cinema &mdash; about one a week for two years. Start with the essentials, browse by category, or let the archive surprise you.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+      <a class="btn btn-line" href="categories.html">Browse by category</a>
+    </div>
     <div class="fine">
-      OSCAR·GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration, not studio key art.<br/>
-      One Battle After Another (2025) — winner at the 98th Academy Awards, March 2026.
+      OSCAR&middot;GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration unless a film poster is shown, in which case it is shown for identification via TMDB.<br/>
+      One Battle After Another (2025) &mdash; winner at the 98th Academy Awards, March 2026.
     </div>
   </div>
 </footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Film details">
-  <div class="sheet" id="sheet"></div>
-</div>
-
+<script src="movies.js"></script>
+<script src="site.js"></script>
 <script>
-/* [year, title, director, genre, imdb tt, one-line note] — IMDb IDs verified against Wikidata */
-const MOVIES=[
-[2025,"One Battle After Another","Paul Thomas Anderson","Drama","tt30144839","A former revolutionary is pulled back into the fight when his daughter is taken — Anderson's sprawling, urgent chase film."],
-[2024,"Anora","Sean Baker","Drama","tt28607951","A Brooklyn sex worker impulsively marries a Russian oligarch's son; a screwball fairy tale that turns raw and real."],
-[2023,"Oppenheimer","Christopher Nolan","Drama","tt15398776","The Manhattan Project and its architect's fall — a portrait of genius, ambition and consequence."],
-[2022,"Everything Everywhere All at Once","Daniel Kwan & Daniel Scheinert","Sci-Fi","tt6710474","A laundromat owner becomes the multiverse's last hope in the Daniels' maximalist family drama."],
-[2021,"CODA","Sian Heder","Drama","tt10366460","The hearing daughter of a Deaf family is torn between the family fishing business and her love of singing."],
-[2020,"Nomadland","Chloé Zhao","Drama","tt9770150","A widow joins America's modern nomads, living out of her van across the West after the Great Recession."],
-[2019,"Parasite","Bong Joon Ho","Thriller","tt6751668","A poor family cons its way into a wealthy household — the first non-English-language Best Picture winner."],
-[2018,"Green Book","Peter Farrelly","Drama","tt6966692","A bouncer drives pianist Don Shirley through the segregated South; an unlikely friendship forms on the road."],
-[2017,"The Shape of Water","Guillermo del Toro","Romance","tt5580390","A mute cleaner falls for an amphibious creature held captive in a Cold War laboratory."],
-[2016,"Moonlight","Barry Jenkins","Drama","tt4975722","One boy's life in three chapters — identity, masculinity and first love on Miami's streets."],
-[2015,"Spotlight","Tom McCarthy","Drama","tt1895587","The Boston Globe investigation that exposed systemic abuse inside the Catholic Church."],
-[2014,"Birdman","Alejandro G. Iñárritu","Drama","tt2562232","A washed-up superhero actor stages a Broadway play to prove he still matters — filmed to look like one continuous take."],
-[2013,"12 Years a Slave","Steve McQueen","Drama","tt2024544","Solomon Northup, a free man kidnapped into slavery, fights to survive and find his way home."],
-[2012,"Argo","Ben Affleck","Thriller","tt1024648","A CIA operative poses as a film producer to smuggle six Americans out of revolutionary Tehran."],
-[2011,"The Artist","Michel Hazanavicius","Romance","tt1655442","A silent-film star fades as the talkies arrive — a modern black-and-white silent film."],
-[2010,"The King's Speech","Tom Hooper","Drama","tt1504320","George VI works with an unconventional speech therapist to beat his stammer on the eve of war."],
-[2009,"The Hurt Locker","Kathryn Bigelow","War","tt0887912","A bomb-disposal sergeant in Baghdad who has become addicted to the adrenaline of war."],
-[2008,"Slumdog Millionaire","Danny Boyle","Drama","tt1010048","A Mumbai teenager's game-show run mirrors the hardships that taught him every answer."],
-[2007,"No Country for Old Men","Joel & Ethan Coen","Thriller","tt0477348","A hunter stumbles on two million dollars; a remorseless killer follows the money across Texas."],
-[2006,"The Departed","Martin Scorsese","Crime","tt0407887","An undercover cop and a mole inside the police hunt each other through Boston's underworld."],
-[2005,"Crash","Paul Haggis","Drama","tt0375679","Interlocking Los Angeles lives collide around race, fear and coincidence over two days."],
-[2004,"Million Dollar Baby","Clint Eastwood","Drama","tt0405159","A veteran trainer reluctantly coaches a determined woman boxer — with devastating consequences."],
-[2003,"The Lord of the Rings: The Return of the King","Peter Jackson","Fantasy","tt0167260","The War of the Ring ends — and the film won all 11 Oscars it was nominated for."],
-[2002,"Chicago","Rob Marshall","Musical","tt0299658","Two murderesses chase fame in 1920s Chicago in this jazz-age musical satire."],
-[2001,"A Beautiful Mind","Ron Howard","Drama","tt0268978","Mathematician John Nash's brilliance, and his long struggle with schizophrenia."],
-[2000,"Gladiator","Ridley Scott","Action","tt0172495","A betrayed Roman general fights his way through the arena to avenge his family."],
-[1999,"American Beauty","Sam Mendes","Drama","tt0169547","A suburban father's midlife unraveling exposes the rot beneath the perfect lawn."],
-[1998,"Shakespeare in Love","John Madden","Romance","tt0138097","A young Will Shakespeare finds his muse — and Romeo and Juliet — in a noblewoman in disguise."],
-[1997,"Titanic","James Cameron","Romance","tt0120338","A romance across class lines aboard the doomed liner; the defining blockbuster of its era."],
-[1996,"The English Patient","Anthony Minghella","Romance","tt0116209","A burned pilot's memories of a wartime affair unfold in a Tuscan villa."],
-[1995,"Braveheart","Mel Gibson","War","tt0112573","William Wallace leads Scotland's fight for independence from England."],
-[1994,"Forrest Gump","Robert Zemeckis","Drama","tt0109830","A kind-hearted Alabaman drifts through three decades of American history."],
-[1993,"Schindler's List","Steven Spielberg","Drama","tt0108052","Oskar Schindler saves more than a thousand Jews by employing them in his factories."],
-[1992,"Unforgiven","Clint Eastwood","Western","tt0105695","An aging gunfighter takes one last job in Eastwood's elegy for the Western."],
-[1991,"The Silence of the Lambs","Jonathan Demme","Thriller","tt0102926","An FBI trainee turns to Hannibal Lecter to catch another killer — it swept the top five Oscars."],
-[1990,"Dances with Wolves","Kevin Costner","Western","tt0099348","A Union soldier befriends the Lakota Sioux and is drawn fully into their world."],
-[1989,"Driving Miss Daisy","Bruce Beresford","Drama","tt0097239","A Southern widow and her chauffeur build a friendship across 25 years of change."],
-[1988,"Rain Man","Barry Levinson","Drama","tt0095953","A salesman discovers the brother he never knew — an autistic savant who inherited everything."],
-[1987,"The Last Emperor","Bernardo Bertolucci","Drama","tt0093389","The life of Pu Yi, China's last emperor, from the Forbidden City throne to a gardener's cottage."],
-[1986,"Platoon","Oliver Stone","War","tt0091763","A young recruit is torn between two sergeants in Stone's unsparing Vietnam reckoning."],
-[1985,"Out of Africa","Sydney Pollack","Romance","tt0089755","Karen Blixen's memoir of her Kenyan coffee farm and her affair with a big-game hunter."],
-[1984,"Amadeus","Milos Forman","Drama","tt0086879","Salieri's jealous confession — the court mediocrity who watched Mozart's genius consume them both."],
-[1983,"Terms of Endearment","James L. Brooks","Drama","tt0086425","A mother and daughter spar with, and cling to, each other across thirty years."],
-[1982,"Gandhi","Richard Attenborough","Drama","tt0083987","The life of Mohandas Gandhi, from South African lawyer to the leader of India's independence."],
-[1981,"Chariots of Fire","Hugh Hudson","Drama","tt0082158","Two British runners — one devout, one defiant — race toward the 1924 Paris Olympics."],
-[1980,"Ordinary People","Robert Redford","Drama","tt0081283","A family's grief after a son's death quietly fractures their perfect suburban surface."],
-[1979,"Kramer vs. Kramer","Robert Benton","Drama","tt0079417","A father and mother fight for custody of their son while both rebuild their lives."],
-[1978,"The Deer Hunter","Michael Cimino","War","tt0077416","Pennsylvania steelworkers are scarred by Vietnam in Cimino's harrowing epic."],
-[1977,"Annie Hall","Woody Allen","Comedy","tt0075686","Alvy and Annie's romance, retold and rewound in Allen's most personal comedy."],
-[1976,"Rocky","John G. Avildsen","Drama","tt0075148","A small-time Philadelphia boxer gets one improbable shot at the heavyweight title."],
-[1975,"One Flew Over the Cuckoo's Nest","Milos Forman","Drama","tt0073486","McMurphy takes on Nurse Ratched's ward — one of only three films to win the top five Oscars."],
-[1974,"The Godfather Part II","Francis Ford Coppola","Crime","tt0071562","Michael consolidates power while young Vito rises — the sequel many rank above the original."],
-[1973,"The Sting","George Roy Hill","Crime","tt0070735","Two grifters con a mob boss in 1930s Chicago, one ragtime tune at a time."],
-[1972,"The Godfather","Francis Ford Coppola","Crime","tt0068646","The Corleone family saga — the defining American crime film, and a permanent fixture atop all-time lists."],
-[1971,"The French Connection","William Friedkin","Crime","tt0067116","Popeye Doyle's obsessive hunt for a heroin shipment tears through New York."],
-[1970,"Patton","Franklin J. Schaffner","War","tt0066206","George S. Patton's triumphs — and his ego — across the Second World War."],
-[1969,"Midnight Cowboy","John Schlesinger","Drama","tt0064665","A Texan hustler and a sickly con man form an unlikely bond in New York — the only X-rated winner."],
-[1968,"Oliver!","Carol Reed","Musical","tt0063385","Dickens' orphan sings his way through Victorian London."],
-[1967,"In the Heat of the Night","Norman Jewison","Crime","tt0061811","A Black detective from Philadelphia solves a murder in a hostile Southern town."],
-[1966,"A Man for All Seasons","Fred Zinnemann","Drama","tt0060665","Thomas More refuses to bend his conscience to Henry VIII — and pays for it."],
-[1965,"The Sound of Music","Robert Wise","Musical","tt0059742","Maria brings music back to the von Trapp family as war closes in on Austria."],
-[1964,"My Fair Lady","George Cukor","Musical","tt0058385","Professor Higgins bets he can pass a Cockney flower girl off as a lady."],
-[1963,"Tom Jones","Tony Richardson","Comedy","tt0057590","A bawdy, breakneck romp through 18th-century England with a foundling hero."],
-[1962,"Lawrence of Arabia","David Lean","Adventure","tt0056172","T.E. Lawrence's desert campaigns, shot on an epic scale in 70mm."],
-[1961,"West Side Story","Robert Wise & Jerome Robbins","Musical","tt0055614","Romeo and Juliet retold as rival New York street gangs, the Jets and the Sharks."],
-[1960,"The Apartment","Billy Wilder","Comedy","tt0053604","A clerk lends his flat to executives for their affairs, hoping it buys him a promotion."],
-[1959,"Ben-Hur","William Wyler","Adventure","tt0052618","A prince betrayed into slavery returns for the famous chariot race — it won a record 11 Oscars."],
-[1958,"Gigi","Vincente Minnelli","Musical","tt0051658","A Parisian girl groomed for the demimonde decides she wants love instead."],
-[1957,"The Bridge on the River Kwai","David Lean","War","tt0050212","British POWs build a bridge for their Japanese captors — while others plot to blow it up."],
-[1956,"Around the World in 80 Days","Michael Anderson","Adventure","tt0048960","Phileas Fogg bets his fortune he can circle the globe in eighty days."],
-[1955,"Marty","Delbert Mann","Romance","tt0048356","A lonely Bronx butcher and a schoolteacher find each other at a dance hall."],
-[1954,"On the Waterfront","Elia Kazan","Crime","tt0047296","An ex-boxer stands up to the corrupt union boss who runs the docks."],
-[1953,"From Here to Eternity","Fred Zinnemann","Romance","tt0045793","Soldiers and lovers in Hawaii in the last days before Pearl Harbor."],
-[1952,"The Greatest Show on Earth","Cecil B. DeMille","Drama","tt0044672","DeMille's circus spectacle — the rivalries and romances behind the big top."],
-[1951,"An American in Paris","Vincente Minnelli","Musical","tt0043278","An ex-GI painter in Paris, built around Gershwin and a 17-minute ballet finale."],
-[1950,"All About Eve","Joseph L. Mankiewicz","Drama","tt0042192","An ambitious ingénue schemes her way up Broadway at her idol's expense."],
-[1949,"All the King's Men","Robert Rossen","Drama","tt0041113","The rise and corruption of a Southern populist governor in the mold of Huey Long."],
-[1948,"Hamlet","Laurence Olivier","Drama","tt0040416","Olivier directs and stars in Shakespeare's tragedy — the first British film to win Best Picture."],
-[1947,"Gentleman's Agreement","Elia Kazan","Drama","tt0039416","A journalist poses as Jewish to expose antisemitism in postwar America."],
-[1946,"The Best Years of Our Lives","William Wyler","Drama","tt0036868","Three veterans come home from the war and struggle to fit back into civilian life."],
-[1945,"The Lost Weekend","Billy Wilder","Drama","tt0037884","Four days in the life of an alcoholic writer — a landmark portrait of addiction."],
-[1944,"Going My Way","Leo McCarey","Musical","tt0036872","A young priest with new ideas gradually wins over an old parish."],
-[1943,"Casablanca","Michael Curtiz","Romance","tt0034583","Rick, Ilsa and the letters of transit in wartime Morocco — the most quoted film ever made."],
-[1942,"Mrs. Miniver","William Wyler","Drama","tt0035093","An English family endures the home front as the war arrives at their door."],
-[1941,"How Green Was My Valley","John Ford","Drama","tt0033729","A Welsh mining family's way of life fades along with the pits that sustained it."],
-[1940,"Rebecca","Alfred Hitchcock","Thriller","tt0032976","A shy bride is haunted by her husband's first wife at Manderley — Hitchcock's only Best Picture winner."],
-[1939,"Gone with the Wind","Victor Fleming","Romance","tt0031381","Scarlett O'Hara schemes, loves and survives through the Civil War and Reconstruction."],
-[1938,"You Can't Take It with You","Frank Capra","Comedy","tt0030993","An eccentric family's cheerful chaos collides with a banker's household — Capra's screwball fable."],
-[1937,"The Life of Emile Zola","William Dieterle","Drama","tt0029146","Zola's career, and his fight to free the wrongly convicted Captain Dreyfus."],
-[1936,"The Great Ziegfeld","Robert Z. Leonard","Musical","tt0027698","A lavish biography of Broadway showman Florenz Ziegfeld and his Follies."],
-[1935,"Mutiny on the Bounty","Frank Lloyd","Adventure","tt0026752","Captain Bligh's cruelty drives Fletcher Christian to mutiny on the high seas."],
-[1934,"It Happened One Night","Frank Capra","Comedy","tt0025316","A runaway heiress and a reporter fall for each other on a bus trip — the first film to win the top five Oscars."],
-[1933,"Cavalcade","Frank Lloyd","Drama","tt0023876","Thirty years of an English family's life, from the Boer War to the 1930s."],
-[1932,"Grand Hotel","Edmund Goulding","Drama","tt0022958","Strangers' lives intersect for one night in a Berlin grand hotel — “people come, people go.”"],
-[1931,"Cimarron","Wesley Ruggles","Western","tt0021746","The Oklahoma land rush, and the settlers who built a town out of nothing."],
-[1930,"All Quiet on the Western Front","Lewis Milestone","War","tt0020629","German schoolboys discover the horror of the trenches in the defining anti-war film."],
-[1929,"The Broadway Melody","Harry Beaumont","Musical","tt0019729","Two sisters chase Broadway fame in one of the first movie musicals — the first talkie to win."],
-[1927,"Wings","William A. Wellman","War","tt0018578","First World War fighter pilots and the first great aerial spectacle — the only silent-era winner until The Artist in 2011."]
-];
-const data=MOVIES.map((m,i)=>({year:m[0],title:m[1],director:m[2],genre:m[3],tt:m[4],note:m[5],ceremony:98-i}));
-const byTt=tt=>data.find(d=>d.tt===tt);
-const imdb=m=>"https://www.imdb.com/title/"+m.tt+"/";
-const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
-const decadeOf=y=>Math.floor(y/10)*10+"s";
-const $=s=>document.querySelector(s);
-
-/* Era poster palettes — [background, ink] pairs per era, flat duotone */
-const ERAS=[
- {max:1929,pal:[["#232323","#e8e2d0"],["#2b2620","#ece4cc"]]},
- {max:1939,pal:[["#2e2a24","#ece4cc"],["#3a2f28","#f0e6cf"],["#26262b","#e6dfc9"]]},
- {max:1949,pal:[["#1f2126","#e6dfc9"],["#33302a","#ece4cc"],["#402f24","#f0e6cf"]]},
- {max:1959,pal:[["#31555a","#f0e6cf"],["#6e3b2e","#f4ead2"],["#54503a","#f0e6cf"]]},
- {max:1969,pal:[["#7a4a21","#f4ead2"],["#4a5d23","#f0e6cf"],["#63352b","#f4ead2"]]},
- {max:1979,pal:[["#8a3b1e","#f2e3c2"],["#4e342e","#f0e6cf"],["#715c1f","#f4ead2"]]},
- {max:1989,pal:[["#26355e","#eee5cb"],["#5e2636","#f0e6cf"],["#2f4a44","#eee5cb"]]},
- {max:1999,pal:[["#37473c","#ece4cc"],["#59452c","#f4ead2"],["#3d3a52","#ece4cc"]]},
- {max:2009,pal:[["#3d4852","#e9e2cd"],["#6b4f2a","#f4ead2"],["#472f35","#eee5cb"]]},
- {max:2019,pal:[["#20242a","#eee4c8"],["#7a2e2e","#f4ead2"],["#274435","#ece4cc"]]},
- {max:2029,pal:[["#14161c","#eee4c8"],["#5c4318","#f6ecd2"],["#33231f","#f0e6cf"]]}
-];
-function palette(m){
-  const era=ERAS.find(e=>m.year<=e.max)||ERAS[ERAS.length-1];
-  let h=0; for(const c of m.title) h=(h*31+c.charCodeAt(0))>>>0;
-  return era.pal[h%era.pal.length];
-}
-function posterHTML(m){
-  const p=palette(m);
-  return `<div class="poster" style="--pb:${p[0]};--pc:${p[1]}">
-    <div class="p-top">Best Picture · ${ord(m.ceremony)} Academy Awards</div>
-    <div class="p-mid"><div class="p-title">${m.title}</div><div class="p-dir">Dir. ${m.director}</div></div>
-    <div class="p-year">${m.year}</div>
-  </div>`;
-}
-</script>
-
-<script>
-/* ---------- Hero poster fan ---------- */
 (function(){
   const picks=["tt0068646","tt6751668","tt0120338","tt28607951","tt30144839"].map(byTt);
   $("#fan").innerHTML=picks.map(m=>posterHTML(m)).join("");
 })();
-
-/* ---------- Ticker ---------- */
 (function(){
   const names=["The Godfather","Parasite","Titanic","Casablanca","Oppenheimer","Anora","Schindler's List","Moonlight","Gladiator","The Silence of the Lambs","One Battle After Another","Wings"];
-  const chunk=names.map(t=>{const m=data.find(d=>d.title===t);return `<span><b>${t}</b><i>${m.year}</i></span>`}).join(`<span style="color:var(--gold)">·</span>`);
-  $("#ticker").innerHTML=chunk+`<span style="color:var(--gold)">·</span>`+chunk+`<span style="color:var(--gold)">·</span>`;
+  const chunk=names.map(t=>{const m=data.find(d=>d.title===t);return `<span><b>${t}</b><i>${m.year}</i></span>`}).join(`<span style="color:var(--gold)">&middot;</span>`);
+  $("#ticker").innerHTML=chunk+`<span style="color:var(--gold)">&middot;</span>`+chunk+`<span style="color:var(--gold)">&middot;</span>`;
 })();
-
-/* ---------- Animated counters ---------- */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return; cio.unobserve(e.target);
-  const end=+e.target.dataset.count; let n=0;
-  const t=setInterval(()=>{n+=4; if(n>=end){n=end;clearInterval(t)} e.target.textContent=n;},20);
-}),{threshold:.5});
-document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
-
-/* ---------- Scroll reveals (restrained) ---------- */
-const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>rio.observe(el));
-/* Fallback: never leave content hidden if the observer is slow to fire */
-setTimeout(()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>el.classList.add("in")),2200);
-
-/* ---------- Latest winner spotlight ---------- */
 (function(){
   const m=byTt("tt30144839");
   $("#spotlight").innerHTML=`
     ${posterHTML(m)}
     <div class="spotlight-copy">
-      <div class="yr">${m.year} · ${ord(m.ceremony).toUpperCase()} ACADEMY AWARDS</div>
+      <div class="yr">${m.year} &middot; ${ord(m.ceremony).toUpperCase()} ACADEMY AWARDS</div>
       <h3>${m.title}</h3>
       <p>${m.note}</p>
-      <p class="dim">Paul Thomas Anderson's third decade at the top of American filmmaking ends — for now — with the industry's biggest prize.</p>
+      <p class="dim">Paul Thomas Anderson's third decade at the top of American filmmaking ends &mdash; for now &mdash; with the industry's biggest prize.</p>
       <div class="meta-row">
         <div><span>Director</span><strong>${m.director}</strong></div>
         <div><span>Genre</span><strong>${m.genre}</strong></div>
@@ -638,29 +152,41 @@ setTimeout(()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>el.classLis
         <div><span>Award</span><strong>Best Picture</strong></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="imdb-btn" href="${imdb(m)}" target="_blank" rel="noopener"><span class="bdg">IMDb</span> View on IMDb ↗</a>
-        <button class="fav-btn" type="button" data-open="${m.tt}">Full entry</button>
+        <a class="imdb-btn" href="${imdb(m)}" target="_blank" rel="noopener"><span class="bdg">IMDb</span> View on IMDb &#8599;</a>
+        <a class="fav-btn" href="film.html?tt=${m.tt}" style="text-decoration:none">Full entry</a>
       </div>
     </div>`;
 })();
-
-/* ---------- Essentials ---------- */
 const ESSENTIALS=[
  {tt:"tt0120338",why:"James Cameron's romance aboard the doomed liner became the highest-grossing film of its era and tied the all-time Oscar record with 11 wins."},
  {tt:"tt6751668",why:"Bong Joon Ho's class thriller broke the language barrier — the first non-English-language film ever to win Best Picture."},
  {tt:"tt0068646",why:"Coppola's Corleone saga is the consensus pick for the greatest film ever made, and the template for the modern American epic."},
  {tt:"tt0071562",why:"The rare sequel that matches — many say surpasses — its predecessor, cross-cutting Michael's reign with Vito's rise."}
 ];
-$("#essGrid").innerHTML=ESSENTIALS.map((f,i)=>{
+$("#essGrid").innerHTML=ESSENTIALS.map((f)=>{
   const m=byTt(f.tt);
-  return `<a class="ess" href="${imdb(m)}" target="_blank" rel="noopener">
+  return `<a class="ess" href="film.html?tt=${m.tt}">
     ${posterHTML(m)}
-    <div class="e-yr" style="margin-top:14px">${m.year} · ${m.genre.toUpperCase()}</div>
+    <div class="e-yr" style="margin-top:14px">${m.year} &middot; ${m.genre.toUpperCase()}</div>
     <h4>${m.title}</h4><p>${f.why}</p></a>`;
 }).join("");
-document.querySelectorAll("#essGrid .rv").forEach(el=>rio.observe(el));
-
-/* ---------- By the numbers (all figures computed from the archive data) ---------- */
+(function(){
+  const counts={};
+  data.forEach(m=>{counts[m.genre]=(counts[m.genre]||0)+1});
+  const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,4);
+  $("#previewGenres").innerHTML=top.map(g=>{
+    const ex=data.find(m=>m.genre===g);
+    return `<a class="cat-card" href="archive.html?genre=${encodeURIComponent(g)}">
+      <span class="c-count">${counts[g]} <small>winner${counts[g]===1?"":"s"}</small></span>
+      <h4>${g}</h4><p>e.g. ${ex.title} (${ex.year})</p>
+      <span class="c-go">Browse ${g} &rarr;</span></a>`;
+  }).join("");
+  $("#previewCollections").innerHTML=COLLECTIONS.slice(0,2).map(c=>`
+    <a class="cat-card" href="category.html?collection=${c.id}">
+      <span class="c-count">${c.tts.length} <small>films</small></span>
+      <h4>${c.title}</h4><p>${c.blurb}</p>
+      <span class="c-go">View the collection &rarr;</span></a>`).join("");
+})();
 (function(){
   const genres={};
   data.forEach(m=>{genres[m.genre]=(genres[m.genre]||0)+1});
@@ -680,254 +206,13 @@ document.querySelectorAll("#essGrid .rv").forEach(el=>rio.observe(el));
     <div class="num-cell"><div><h4>The record haul</h4><p>Ben-Hur, Titanic and The Return of the King each won 11 Academy Awards — still the most for any single film.</p></div><strong>11 <em>Oscars</em></strong></div>
     <div class="num-cell"><div><h4>The Big Five</h4><p>Only three winners also swept Picture, Director, Actor, Actress and Screenplay: It Happened One Night, One Flew Over the Cuckoo's Nest and The Silence of the Lambs.</p></div><strong>3 <em>sweeps</em></strong></div>
     <div class="num-cell"><div><h4>Two long waits</h4><p>Wings (1927) was the only silent winner until The Artist (2011) — an 84-year gap. Parasite (2019) was the first winner not in the English language.</p></div><strong>2 <em>firsts</em></strong></div>
-    <div class="num-cell wide"><div><h4>The two-timers club</h4><p>Eleven directors have won Best Picture exactly twice: ${twoTimers.join(", ")}. Everyone else on the list — Spielberg, Hitchcock, Scorsese, Jackson, Nolan — has won it once.</p></div><strong>${twoTimers.length} <em>directors × 2</em></strong></div>`;
+    <div class="num-cell wide"><div><h4>The two-timers club</h4><p>Eleven directors have won Best Picture exactly twice: ${twoTimers.join(", ")}. Everyone else on the list — Spielberg, Hitchcock, Scorsese, Jackson, Nolan — has won it once.</p></div><strong>${twoTimers.length} <em>directors &times; 2</em></strong></div>`;
 })();
-</script>
-
-<script>
-/* ---------- Categories: genre, era & collections ---------- */
-let collectionFilter=null; /* {id, title, tts:[...]} or null */
-const COLLECTIONS=[
- {id:"eleven",title:"The 11-Oscar Club",blurb:"The only three films ever to win 11 Academy Awards — the all-time record haul, still unbroken.",tts:["tt0052618","tt0120338","tt0167260"]},
- {id:"bigfive",title:"The Big Five Sweeps",blurb:"The only three winners to sweep Picture, Director, Actor, Actress and Screenplay in the same night.",tts:["tt0025316","tt0073486","tt0102926"]},
- {id:"firsts",title:"Firsts & Onlys",blurb:"The first winner, the first talkie, the first British film, the only X-rated winner, the first non-English winner — and the silent comeback 84 years later.",tts:["tt0018578","tt0019729","tt0040416","tt0064665","tt6751668","tt1655442"]},
- {id:"repeat",title:"Repeat Winners",blurb:"Every film by a director who won Best Picture more than once — William Wyler's three, plus eleven directors who did it twice.",tts:["tt0035093","tt0036868","tt0052618","tt0105695","tt0405159","tt0073486","tt0086879","tt0068646","tt0071562","tt0045793","tt0060665","tt0055614","tt0059742","tt0050212","tt0056172","tt0037884","tt0053604","tt0043278","tt0051658","tt0039416","tt0047296","tt0025316","tt0030993","tt0023876","tt0026752"]}
-];
-const ERA_NOTES={
- "2020s":"Streaming-era winners and a return to big theatrical swings.",
- "2010s":"The decade the award went global — and genre-fluid.",
- "2000s":"Epics, musicals and the last of the studio blockbusters.",
- "1990s":"Prestige at its peak: literary adaptations and sweeping epics.",
- "1980s":"Big-canvas biopics and literary dramas dominate.",
- "1970s":"New Hollywood — directors' cinema, morally grey and electric.",
- "1960s":"Musicals and epics share the stage with sharper social dramas.",
- "1950s":"Technicolor spectacle alongside intimate post-war stories.",
- "1940s":"War, homecoming and noir shadows.",
- "1930s":"The studio system finds its voice — screwball, spectacle, prestige.",
- "1920s":"Two winners, two revolutions: the silent epic and the talkie."
-};
-function scrollToArchive(){const el=document.getElementById("archive"); if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth"})}
-function syncTags(){
-  document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.d===decadeFilter));
-  document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.g===genreFilter));
-}
-function applyGenre(g){
-  collectionFilter=null; genreFilter=g; decadeFilter="all";
-  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
-}
-function applyDecade(d){
-  collectionFilter=null; decadeFilter=d; genreFilter="all";
-  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
-}
-function applyCollection(id){
-  const c=COLLECTIONS.find(x=>x.id===id); if(!c)return;
-  collectionFilter=c; genreFilter="all"; decadeFilter="all";
-  $("#q").value=""; $("#view").value="all"; syncTags(); render(); scrollToArchive();
-}
-function clearAllFilters(){
-  collectionFilter=null; genreFilter="all"; decadeFilter="all";
-  $("#q").value=""; $("#view").value="all"; $("#sort").value="new"; syncTags(); render();
-}
-document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
-
-/* Genre cards — counts computed from the archive data */
-(function(){
-  const counts={};
-  data.forEach(m=>{counts[m.genre]=(counts[m.genre]||0)+1});
-  const genres=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
-  $("#genreCards").innerHTML=genres.map(g=>{
-    const ex=data.find(m=>m.genre===g);
-    return `<button class="cat-card" type="button" data-cat-genre="${g}">
-      <span class="c-count">${counts[g]} <small>winner${counts[g]===1?"":"s"}</small></span>
-      <h4>${g}</h4><p>e.g. ${ex.title} (${ex.year})</p>
-      <span class="c-go">Browse ${g} →</span></button>`;
-  }).join("");
-  $("#genreCards").addEventListener("click",e=>{
-    const b=e.target.closest("[data-cat-genre]"); if(b)applyGenre(b.dataset.catGenre);
-  });
-})();
-
-/* Era cards — counts computed from the archive data */
-(function(){
-  const counts={};
-  data.forEach(m=>{const d=decadeOf(m.year); counts[d]=(counts[d]||0)+1});
-  const decades=Object.keys(counts).sort((a,b)=>parseInt(b)-parseInt(a));
-  $("#eraCards").innerHTML=decades.map(d=>`
-    <button class="cat-card" type="button" data-cat-decade="${d}">
-      <span class="c-count">${counts[d]} <small>winner${counts[d]===1?"":"s"}</small></span>
-      <h4>The ${d}</h4><p>${ERA_NOTES[d]||""}</p>
-      <span class="c-go">Browse the ${d} →</span></button>`).join("");
-  $("#eraCards").addEventListener("click",e=>{
-    const b=e.target.closest("[data-cat-decade]"); if(b)applyDecade(b.dataset.catDecade);
-  });
-})();
-
-/* Collection cards */
-(function(){
-  $("#collectionCards").innerHTML=COLLECTIONS.map(c=>`
-    <button class="cat-card" type="button" data-cat-collection="${c.id}">
-      <span class="c-count">${c.tts.length} <small>film${c.tts.length===1?"":"s"}</small></span>
-      <h4>${c.title}</h4><p>${c.blurb}</p>
-      <span class="c-go">View the collection →</span></button>`).join("");
-  $("#collectionCards").addEventListener("click",e=>{
-    const b=e.target.closest("[data-cat-collection]"); if(b)applyCollection(b.dataset.catCollection);
-  });
-})();
-</script>
-
-<script>
-/* ---------- Archive: filters + decade chapters ---------- */
-const favs=new Set();
-let decadeFilter="all", genreFilter="all";
-const CHAPTER_NOTES={
- "2020s":"Streaming-era winners and a return to big theatrical swings.",
- "2010s":"The decade the award went global — and genre-fluid.",
- "2000s":"Epics, musicals and the last of the studio blockbusters.",
- "1990s":"Prestige at its peak: literary adaptations and sweeping epics.",
- "1980s":"Big-canvas biopics and literary dramas dominate.",
- "1970s":"New Hollywood — directors' cinema, morally grey and electric.",
- "1960s":"Musicals and epics share the stage with sharper social dramas.",
- "1950s":"Technicolor spectacle alongside intimate post-war stories.",
- "1940s":"War, homecoming and noir shadows.",
- "1930s":"The studio system finds its voice — screwball, spectacle, prestige.",
- "1920s":"Two winners, two revolutions: the silent epic and the talkie."
-};
-const DECADES=["all","2020s","2010s","2000s","1990s","1980s","1970s","1960s","1950s","1940s","1930s","1920s"];
-$("#decadeTags").innerHTML=`<span class="t-label">Decade</span>`+DECADES.map(d=>`<button class="tag-btn${d==="all"?" active":""}" data-d="${d}" type="button">${d==="all"?"All":d}</button>`).join("");
-const GENRES=["all"].concat(Array.from(new Set(data.map(m=>m.genre))).sort());
-$("#genreTags").innerHTML=`<span class="t-label">Genre</span>`+GENRES.map(g=>`<button class="tag-btn${g==="all"?" active":""}" data-g="${g}" type="button">${g==="all"?"All":g}</button>`).join("");
-$("#decadeTags").addEventListener("click",e=>{
-  const b=e.target.closest("[data-d]"); if(!b)return;
-  collectionFilter=null;
-  decadeFilter=b.dataset.d;
-  document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p===b));
-  render();
-});
-$("#genreTags").addEventListener("click",e=>{
-  const b=e.target.closest("[data-g]"); if(!b)return;
-  collectionFilter=null;
-  genreFilter=b.dataset.g;
-  document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p===b));
-  render();
-});
-
-function filmHTML(m){
-  return `<article class="film" data-tt="${m.tt}" tabindex="0" role="button" aria-label="${m.title} — view entry">
-    ${posterHTML(m)}
-    <h4>${m.title}</h4>
-    <div class="f-meta">${m.year} · ${m.director}</div>
-    <p class="f-note">${m.note}</p>
-    <div class="f-actions">
-      <a class="f-imdb" href="${imdb(m)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span class="bdg">IMDb</span> IMDb ↗</a>
-      <button class="heart${favs.has(m.tt)?" on":""}" data-fav="${m.tt}" type="button" aria-label="Save ${m.title} to watchlist">${favs.has(m.tt)?"♥":"♡"}</button>
-    </div>
-  </article>`;
-}
-
-function render(){
-  const q=$("#q").value.trim().toLowerCase();
-  const sort=$("#sort").value, view=$("#view").value;
-  let list=data.filter(m=>{
-    if(collectionFilter&&!collectionFilter.tts.includes(m.tt))return false;
-    if(decadeFilter!=="all"&&decadeOf(m.year)!==decadeFilter)return false;
-    if(genreFilter!=="all"&&m.genre!==genreFilter)return false;
-    if(view==="fav"&&!favs.has(m.tt))return false;
-    if(q&&!(m.title.toLowerCase().includes(q)||m.director.toLowerCase().includes(q)||String(m.year).includes(q)))return false;
-    return true;
-  });
-  if(sort==="new")list.sort((a,b)=>b.year-a.year);
-  if(sort==="old")list.sort((a,b)=>a.year-b.year);
-  if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
-  $("#countLine").innerHTML=`Showing <strong>${list.length}</strong> of ${data.length} winners${collectionFilter?" · "+collectionFilter.title:""}${view==="fav"?" in your watchlist":""}${genreFilter!=="all"?" · "+genreFilter:""}${decadeFilter!=="all"?" · "+decadeFilter:""}`;
-  const active=collectionFilter||genreFilter!=="all"||decadeFilter!=="all"||view==="fav"||q;
-  $("#activeFilter").classList.toggle("show",!!active);
-  if(active){
-    const parts=[];
-    if(collectionFilter)parts.push(collectionFilter.title);
-    if(genreFilter!=="all")parts.push(genreFilter);
-    if(decadeFilter!=="all")parts.push(decadeFilter);
-    if(view==="fav")parts.push("watchlist");
-    if(q)parts.push("“"+q+"”");
-    $("#activeFilterText").textContent="Filtered: "+parts.join(" · ");
-  }
-  if(!list.length){
-    $("#chapters").innerHTML=`<div class="empty" style="margin-top:30px"><h4>Nothing matches</h4><p>Try a different search, or clear the decade and genre filters.</p></div>`;
-    return;
-  }
-  if(sort==="az"){
-    $("#chapters").innerHTML=`<div class="chapter"><div class="film-grid">${list.map(filmHTML).join("")}</div></div>`;
-    return;
-  }
-  const groups={};
-  list.forEach(m=>{const d=decadeOf(m.year); (groups[d]=groups[d]||[]).push(m)});
-  const order=Object.keys(groups).sort((a,b)=>sort==="new"?parseInt(b)-parseInt(a):parseInt(a)-parseInt(b));
-  $("#chapters").innerHTML=order.map(d=>`
-    <section class="chapter">
-      <div class="chapter-head"><h3>The ${d}</h3><span class="c-note">${CHAPTER_NOTES[d]||""}</span><span class="c-count">${groups[d].length} winner${groups[d].length===1?"":"s"}</span></div>
-      <div class="film-grid">${groups[d].map(filmHTML).join("")}</div>
-    </section>`).join("");
-}
-$("#q").addEventListener("input",render);
-$("#sort").addEventListener("change",render);
-$("#view").addEventListener("change",render);
-
-$("#chapters").addEventListener("click",e=>{
-  const fav=e.target.closest("[data-fav]");
-  if(fav){e.stopPropagation();const tt=fav.dataset.fav; favs.has(tt)?favs.delete(tt):favs.add(tt); render(); return;}
-  const card=e.target.closest(".film"); if(card) openModal(card.dataset.tt);
-});
-$("#chapters").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".film"); if(c)openModal(c.dataset.tt);}});
-
-/* ---------- Film page (modal) ---------- */
-function openModal(tt){
-  const m=byTt(tt); if(!m)return;
-  $("#sheet").innerHTML=`<button class="close-x" id="closeX" aria-label="Close">✕</button>
-    <div class="sheet-in"><div class="m-grid">
-      <div>${posterHTML(m)}</div>
-      <div>
-        <div class="m-yr">${ord(m.ceremony)} Academy Awards · Best Picture</div>
-        <h3>${m.title}</h3>
-        <p>${m.note}</p>
-        <table class="m-table">
-          <tr><td>Film year</td><td>${m.year}</td></tr>
-          <tr><td>Director</td><td><button class="chip-link" data-director="${m.director}" type="button">${m.director}</button></td></tr>
-          <tr><td>Genre</td><td><button class="chip-link" data-genre="${m.genre}" type="button">${m.genre}</button></td></tr>
-          <tr><td>Era</td><td>The ${decadeOf(m.year)}</td></tr>
-          <tr><td>Ceremony</td><td>${ord(m.ceremony)} Academy Awards</td></tr>
-        </table>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="imdb-btn" href="${imdb(m)}" target="_blank" rel="noopener"><span class="bdg">IMDb</span> ${m.title} on IMDb ↗</a>
-          <button class="fav-btn" id="favBtn" type="button">${favs.has(m.tt)?"♥ In your watchlist":"♡ Add to watchlist"}</button>
-        </div>
-      </div>
-    </div></div>`;
-  $("#modal").classList.add("open");
-  document.body.style.overflow="hidden";
-  $("#closeX").onclick=closeModal;
-  $("#favBtn").onclick=()=>{favs.has(m.tt)?favs.delete(m.tt):favs.add(m.tt); render(); openModal(tt);};
-}
-function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-open]"); if(b)openModal(b.dataset.open)});
-/* Modal chips: genre / director jump to the filtered archive */
-document.addEventListener("click",e=>{
-  const g=e.target.closest("[data-genre]"); if(g){closeModal(); applyGenre(g.dataset.genre); return;}
-  const d=e.target.closest("[data-director]");
-  if(d){closeModal(); collectionFilter=null; genreFilter="all"; decadeFilter="all"; $("#view").value="all"; $("#q").value=d.dataset.director; syncTags(); render(); scrollToArchive();}
-});
-
-/* ---------- Surprise me ---------- */
 $("#randomBtn").addEventListener("click",()=>{
   const m=data[Math.floor(Math.random()*data.length)];
-  collectionFilter=null;
-  decadeFilter="all"; genreFilter="all"; $("#q").value=""; $("#view").value="all";
-  document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.d==="all"));
-  document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.g==="all"));
-  render(); openModal(m.tt);
+  window.location.href="film.html?tt="+m.tt;
 });
-
-render();
 </script>
+
 </body>
 </html>

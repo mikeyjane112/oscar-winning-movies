@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>index.html</loc></url>
+  <url><loc>archive.html</loc></url>
+  <url><loc>categories.html</loc></url>
+  <url><loc>category.html?collection=eleven</loc></url>
+  <url><loc>category.html?collection=bigfive</loc></url>
+  <url><loc>category.html?collection=firsts</loc></url>
+  <url><loc>category.html?collection=repeat</loc></url>
+</urlset>

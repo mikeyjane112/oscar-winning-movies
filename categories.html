@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#12100c"/>
+<meta name="description" content="Browse all 98 Best Picture winners by genre, by era, or by hand-picked collections like the 11-Oscar Club."/>
+<link rel="icon" href="data:,"/>
+<title>Browse by Category — OSCAR•GOLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+<noscript><style>.loader{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark">OSCAR<span>&middot;</span>GOLD</div><div class="loader-bar"><i></i></div><div class="loader-note">Rolling the credits&hellip;</div></div></div>
+<nav class="nav">
+  <a class="wordmark" href="index.html">OSCAR<i>&middot;</i>GOLD</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-nav="index">Home</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="archive.html?view=fav" data-nav="watchlist">My Watchlist</a>
+    <a class="cta" href="archive.html">Browse all 98</a>
+  </div>
+</nav>
+
+<main>
+  <section class="section wrap page-head" id="categories" style="padding-bottom:88px">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Browse by Category</div>
+        <h2>Find your film<br/>by category.</h2>
+      </div>
+      <p>Pick a genre, an era, or a hand-picked collection &mdash; every card opens its own page, already filtered. All counts are live, counted straight from the 98 winners.</p>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>By genre</h3><p>12 genres &mdash; from Drama's 43 winners to the lone Sci-Fi champion.</p></div>
+      <div class="cat-grid" id="genreCards"></div>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>By era</h3><p>Every decade, from the silent 1920s to the 2020s.</p></div>
+      <div class="cat-grid" id="eraCards"></div>
+    </div>
+
+    <div class="cat-sub rv">
+      <div class="cat-sub-head"><h3>Collections</h3><p>Hand-picked lists &mdash; the record-holders, the sweeps, the firsts, and the repeat winners.</p></div>
+      <div class="cat-grid cols-2" id="collectionCards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="grain">
+  <div class="wrap">
+    <div class="kicker">Movie Night</div>
+    <div class="f-title">Pick one tonight.<br/>Argue about it tomorrow.</div>
+    <p>Ninety-eight films is roughly two hundred hours of cinema &mdash; about one a week for two years. Start with the essentials, browse by category, or let the archive surprise you.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+      <a class="btn btn-line" href="categories.html">Browse by category</a>
+    </div>
+    <div class="fine">
+      OSCAR&middot;GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration unless a film poster is shown, in which case it is shown for identification via TMDB.<br/>
+      One Battle After Another (2025) &mdash; winner at the 98th Academy Awards, March 2026.
+    </div>
+  </div>
+</footer>
+<script src="movies.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+  const counts={};
+  data.forEach(m=>{counts[m.genre]=(counts[m.genre]||0)+1});
+  const genres=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  $("#genreCards").innerHTML=genres.map(g=>{
+    const ex=data.find(m=>m.genre===g);
+    return `<a class="cat-card" href="archive.html?genre=${encodeURIComponent(g)}">
+      <span class="c-count">${counts[g]} <small>winner${counts[g]===1?"":"s"}</small></span>
+      <h4>${g}</h4><p>e.g. ${ex.title} (${ex.year})</p>
+      <span class="c-go">Browse ${g} &rarr;</span></a>`;
+  }).join("");
+  const dcounts={};
+  data.forEach(m=>{const d=decadeOf(m.year); dcounts[d]=(dcounts[d]||0)+1});
+  const decades=Object.keys(dcounts).sort((a,b)=>parseInt(b)-parseInt(a));
+  $("#eraCards").innerHTML=decades.map(d=>`
+    <a class="cat-card" href="archive.html?decade=${d}">
+      <span class="c-count">${dcounts[d]} <small>winner${dcounts[d]===1?"":"s"}</small></span>
+      <h4>The ${d}</h4><p>${ERA_NOTES[d]||""}</p>
+      <span class="c-go">Browse the ${d} &rarr;</span></a>`).join("");
+  $("#collectionCards").innerHTML=COLLECTIONS.map(c=>`
+    <a class="cat-card" href="category.html?collection=${c.id}">
+      <span class="c-count">${c.tts.length} <small>film${c.tts.length===1?"":"s"}</small></span>
+      <h4>${c.title}</h4><p>${c.blurb}</p>
+      <span class="c-go">View the collection &rarr;</span></a>`).join("");
+})();
+</script>
+
+</body>
+</html>

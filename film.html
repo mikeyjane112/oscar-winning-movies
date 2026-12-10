@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#12100c"/>
+<meta name="description" content="One Best Picture winner — its story, director, genre, ceremony, IMDb link and related winners."/>
+<link rel="icon" href="data:,"/>
+<title>Film — OSCAR•GOLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+<noscript><style>.loader{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark">OSCAR<span>&middot;</span>GOLD</div><div class="loader-bar"><i></i></div><div class="loader-note">Rolling the credits&hellip;</div></div></div>
+<nav class="nav">
+  <a class="wordmark" href="index.html">OSCAR<i>&middot;</i>GOLD</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-nav="index">Home</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="archive.html?view=fav" data-nav="watchlist">My Watchlist</a>
+    <a class="cta" href="archive.html">Browse all 98</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" id="filmMain"></div>
+</main>
+
+<footer class="grain">
+  <div class="wrap">
+    <div class="kicker">Movie Night</div>
+    <div class="f-title">Pick one tonight.<br/>Argue about it tomorrow.</div>
+    <p>Ninety-eight films is roughly two hundred hours of cinema &mdash; about one a week for two years. Start with the essentials, browse by category, or let the archive surprise you.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+      <a class="btn btn-line" href="categories.html">Browse by category</a>
+    </div>
+    <div class="fine">
+      OSCAR&middot;GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration unless a film poster is shown, in which case it is shown for identification via TMDB.<br/>
+      One Battle After Another (2025) &mdash; winner at the 98th Academy Awards, March 2026.
+    </div>
+  </div>
+</footer>
+<script src="movies.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+  const tt=new URLSearchParams(location.search).get("tt");
+  const m=byTt(tt);
+  const main=$("#filmMain");
+  if(!m){
+    document.title="Film not found — OSCAR•GOLD";
+    main.innerHTML=`<div class="not-found">
+      <div class="kicker">Best Picture &middot; 1927 — 2025</div>
+      <h1>That film isn't on the list.</h1>
+      <p style="color:var(--muted-d);max-width:520px;margin:0 auto 28px">The link may be mistyped. All 98 Best Picture winners are in the archive.</p>
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a></div>`;
+    return;
+  }
+  document.title=`${m.title} (${m.year}) — OSCAR•GOLD`;
+  const sorted=data.slice().sort((a,b)=>a.year-b.year);
+  const i=sorted.findIndex(d=>d.tt===m.tt);
+  const older=sorted[i-1], newer=sorted[i+1];
+  const sameGenre=data.filter(d=>d.genre===m.genre&&d.tt!==m.tt).slice(0,4);
+  const sameDirector=data.filter(d=>d.director===m.director&&d.tt!==m.tt);
+  const on=OGFavs.has(m.tt);
+  main.innerHTML=`
+  <section class="page-head" style="padding-bottom:0">
+    <a class="back-link" href="archive.html">&larr; Back to the archive</a>
+    <div class="film-hero">
+      <div>${posterHTML(m)}</div>
+      <div>
+        <div class="m-yr" style="font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:800;text-transform:uppercase">${ord(m.ceremony)} Academy Awards &middot; Best Picture</div>
+        <h1>${m.title}</h1>
+        <p class="lede">${m.note}</p>
+        <table class="m-table" style="max-width:560px">
+          <tr><td>Film year</td><td>${m.year}</td></tr>
+          <tr><td>Director</td><td><a class="chip-link" href="archive.html?q=${encodeURIComponent(m.director)}">${m.director}</a></td></tr>
+          <tr><td>Genre</td><td><a class="chip-link" href="archive.html?genre=${encodeURIComponent(m.genre)}">${m.genre}</a></td></tr>
+          <tr><td>Era</td><td><a class="chip-link" href="archive.html?decade=${decadeOf(m.year)}">The ${decadeOf(m.year)}</a></td></tr>
+          <tr><td>Ceremony</td><td>${ord(m.ceremony)} Academy Awards</td></tr>
+        </table>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="imdb-btn" href="${imdb(m)}" target="_blank" rel="noopener"><span class="bdg">IMDb</span> ${m.title} on IMDb &#8599;</a>
+          <button class="fav-btn" id="favBtn" data-fav="${m.tt}" type="button">${on?"\u2665 In your watchlist":"\u2661 Add to watchlist"}</button>
+        </div>
+        ${sameDirector.length?`<p class="dim" style="margin-top:18px">${m.director} also won with ${sameDirector.map(d=>`<a class="chip-link" href="film.html?tt=${d.tt}">${d.title} (${d.year})</a>`).join(" and ")}.</p>`:""}
+      </div>
+    </div>
+    <nav class="prev-next" aria-label="Previous and next winners">
+      ${older?`<a href="film.html?tt=${older.tt}"><span>&larr; Previous winner &middot; ${older.year}</span><strong>${older.title}</strong></a>`:"<span></span>"}
+      ${newer?`<a class="next" href="film.html?tt=${newer.tt}"><span>Next winner &middot; ${newer.year} &rarr;</span><strong>${newer.title}</strong></a>`:"<span></span>"}
+    </nav>
+  </section>
+  ${sameGenre.length?`<section class="related">
+    <div class="kicker">More ${m.genre}</div>
+    <h2>More ${m.genre} winners.</h2>
+    <p>Other Best Picture winners in the same genre.</p>
+    <div class="film-grid" id="relGrid">${sameGenre.map(filmCardHTML).join("")}</div>
+  </section>`:""}`;
+  const rel=$("#relGrid");
+  if(rel){
+    rel.addEventListener("click",e=>{
+      if(e.target.closest("[data-fav]"))return;
+      const card=e.target.closest(".film"); if(card)window.location.href="film.html?tt="+card.dataset.tt;
+    });
+    rel.addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".film"); if(c)window.location.href="film.html?tt="+c.dataset.tt;}});
+  }
+})();
+</script>
+
+</body>
+</html>

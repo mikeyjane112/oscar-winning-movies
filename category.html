@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#12100c"/>
+<meta name="description" content="One category of Best Picture winners — a genre, an era, or a hand-picked collection."/>
+<link rel="icon" href="data:,"/>
+<title>Category — OSCAR•GOLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+<noscript><style>.loader{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark">OSCAR<span>&middot;</span>GOLD</div><div class="loader-bar"><i></i></div><div class="loader-note">Rolling the credits&hellip;</div></div></div>
+<nav class="nav">
+  <a class="wordmark" href="index.html">OSCAR<i>&middot;</i>GOLD</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-nav="index">Home</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="archive.html?view=fav" data-nav="watchlist">My Watchlist</a>
+    <a class="cta" href="archive.html">Browse all 98</a>
+  </div>
+</nav>
+
+<main>
+  <section class="section wrap page-head" style="padding-bottom:88px">
+    <div id="catHead"></div>
+    <div id="catGrid" class="film-grid" style="margin-top:34px"></div>
+    <div id="catRelated" style="margin-top:44px"></div>
+  </section>
+</main>
+
+<footer class="grain">
+  <div class="wrap">
+    <div class="kicker">Movie Night</div>
+    <div class="f-title">Pick one tonight.<br/>Argue about it tomorrow.</div>
+    <p>Ninety-eight films is roughly two hundred hours of cinema &mdash; about one a week for two years. Start with the essentials, browse by category, or let the archive surprise you.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+      <a class="btn btn-line" href="categories.html">Browse by category</a>
+    </div>
+    <div class="fine">
+      OSCAR&middot;GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration unless a film poster is shown, in which case it is shown for identification via TMDB.<br/>
+      One Battle After Another (2025) &mdash; winner at the 98th Academy Awards, March 2026.
+    </div>
+  </div>
+</footer>
+<script src="movies.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  let title="", blurb="", list=[], kind="";
+  if(params.get("genre")){
+    const g=params.get("genre");
+    list=data.filter(m=>m.genre===g);
+    title=g; kind="Genre";
+    blurb=list.length?`${list.length} Best Picture winner${list.length===1?"":"s"} in ${g} — from ${list[list.length-1].title} (${list[list.length-1].year}) to ${list[0].title} (${list[0].year}).`:"No winners in this genre yet.";
+  } else if(params.get("decade")){
+    const d=params.get("decade");
+    list=data.filter(m=>decadeOf(m.year)===d);
+    title="The "+d; kind="Era";
+    blurb=(ERA_NOTES[d]||"")+(list.length?` ${list.length} winners in the ${d}.`:"");
+  } else if(params.get("collection")){
+    const c=COLLECTIONS.find(x=>x.id===params.get("collection"));
+    if(c){ list=c.tts.map(byTt).filter(Boolean); title=c.title; kind="Collection"; blurb=c.blurb; }
+  }
+  const head=$("#catHead"), grid=$("#catGrid"), rel=$("#catRelated");
+  if(!title||!list.length){
+    document.title="Category not found — OSCAR•GOLD";
+    head.innerHTML=`<a class="back-link" href="categories.html">&larr; All categories</a>
+      <div class="cat-hero"><div class="kicker">Browse by Category</div><h2 style="font-size:clamp(32px,4.6vw,46px);margin:12px 0 0">That category doesn't exist.</h2>
+      <p style="color:var(--muted-d);max-width:520px">The link may be mistyped, or the category may have moved. Start from the full list instead.</p></div>`;
+    grid.innerHTML="";
+    rel.innerHTML=`<a class="btn btn-gold" href="categories.html">See all categories</a>`;
+    return;
+  }
+  document.title=title+" — OSCAR•GOLD";
+  head.innerHTML=`<a class="back-link" href="categories.html">&larr; All categories</a>
+    <div class="cat-hero">
+      <div class="kicker">Browse by Category &middot; ${kind}</div>
+      <h2 style="font-size:clamp(34px,5vw,54px);margin:12px 0 10px;line-height:1.05">${title}</h2>
+      <p style="color:var(--muted-d);max-width:640px;margin:0">${blurb}</p>
+      <div class="c-total" style="margin-top:22px">${list.length} <small>film${list.length===1?"":"s"}</small></div>
+    </div>`;
+  grid.innerHTML=list.map(filmCardHTML).join("");
+  const otherGenres=Array.from(new Set(data.map(m=>m.genre))).sort().slice(0,6);
+  rel.innerHTML=`<div class="kicker">Keep browsing</div>
+    <div class="cat-chips">${otherGenres.map(g=>`<a href="archive.html?genre=${encodeURIComponent(g)}">${g}</a>`).join("")}
+    ${COLLECTIONS.map(c=>`<a href="category.html?collection=${c.id}">${c.title}</a>`).join("")}</div>`;
+  grid.addEventListener("click",e=>{
+    if(e.target.closest("[data-fav]"))return;
+    const card=e.target.closest(".film"); if(card)window.location.href="film.html?tt="+card.dataset.tt;
+  });
+  grid.addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".film"); if(c)window.location.href="film.html?tt="+c.dataset.tt;}});
+})();
+</script>
+
+</body>
+</html>

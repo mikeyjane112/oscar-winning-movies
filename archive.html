@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#12100c"/>
+<meta name="description" content="The complete archive of all 98 Best Picture winners, searchable and filterable by decade, genre and watchlist."/>
+<link rel="icon" href="data:,"/>
+<title>Archive — All 98 Best Picture Winners — OSCAR•GOLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+<noscript><style>.loader{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark">OSCAR<span>&middot;</span>GOLD</div><div class="loader-bar"><i></i></div><div class="loader-note">Rolling the credits&hellip;</div></div></div>
+<nav class="nav">
+  <a class="wordmark" href="index.html">OSCAR<i>&middot;</i>GOLD</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-nav="index">Home</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="categories.html" data-nav="categories">Categories</a>
+    <a href="archive.html?view=fav" data-nav="watchlist">My Watchlist</a>
+    <a class="cta" href="archive.html">Browse all 98</a>
+  </div>
+</nav>
+
+<main>
+  <section class="archive grain" id="archive" style="margin-top:0;padding-top:120px">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="kicker">The Complete Archive</div>
+          <h2>All 98 winners,<br/>by decade.</h2>
+        </div>
+        <p>Search by title or director, narrow it by decade or genre, and keep a watchlist with the heart — your watchlist is saved on this device and follows you across pages. Prefer browsing by theme? <a href="categories.html" style="color:var(--gold-deep);font-weight:700">Browse by category &rarr;</a> Select any poster for its own film page; every film links to its exact IMDb title page.</p>
+      </div>
+
+      <div class="controls">
+        <div class="controls-row">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Search title or director — try “Lean”, “Parasite”, 1972…" autocomplete="off"/>
+          </label>
+          <select id="sort" aria-label="Sort films">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="az">Title A–Z</option>
+          </select>
+          <select id="view" aria-label="View filter">
+            <option value="all">All films</option>
+            <option value="fav">My watchlist</option>
+          </select>
+        </div>
+        <div class="tags" id="decadeTags"></div>
+        <div class="tags" id="genreTags"></div>
+        <div class="active-filter" id="activeFilter"><span id="activeFilterText"></span><button id="clearFilters" type="button">Clear all filters &times;</button></div>
+      </div>
+
+      <div class="result-line"><span id="countLine"></span><span>Posters are original typographic artwork in the style of each era, or the film's theatrical poster where available.</span></div>
+      <div id="chapters"></div>
+
+      <div class="archive-foot">
+        <div>Winners of the Academy Award for Best Picture, 1st Academy Awards (film year 1927/28) through the 98th (film year 2025).<br/>Ceremony numbers count back from the 98th Academy Awards, held in March 2026.</div>
+        <div>Data: <a href="https://www.oscars.org/oscars" target="_blank" rel="noopener">Academy of Motion Picture Arts and Sciences</a> &middot; IMDb identifiers verified against <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> &middot; Posters via <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="grain">
+  <div class="wrap">
+    <div class="kicker">Movie Night</div>
+    <div class="f-title">Pick one tonight.<br/>Argue about it tomorrow.</div>
+    <p>Ninety-eight films is roughly two hundred hours of cinema &mdash; about one a week for two years. Start with the essentials, browse by category, or let the archive surprise you.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+      <a class="btn btn-gold" href="archive.html">Browse the archive</a>
+      <a class="btn btn-line" href="categories.html">Browse by category</a>
+    </div>
+    <div class="fine">
+      OSCAR&middot;GOLD is a fan-made viewing guide, not affiliated with the Academy of Motion Picture Arts and Sciences or IMDb. Poster artwork on this page is original typographic illustration unless a film poster is shown, in which case it is shown for identification via TMDB.<br/>
+      One Battle After Another (2025) &mdash; winner at the 98th Academy Awards, March 2026.
+    </div>
+  </div>
+</footer>
+<script src="movies.js"></script>
+<script src="site.js"></script>
+<script>
+let decadeFilter="all", genreFilter="all";
+const params=new URLSearchParams(location.search);
+if(params.get("genre")&&data.some(m=>m.genre===params.get("genre")))genreFilter=params.get("genre");
+if(params.get("decade")&&/^\d{4}s$/.test(params.get("decade")))decadeFilter=params.get("decade");
+const DECADES=["all","2020s","2010s","2000s","1990s","1980s","1970s","1960s","1950s","1940s","1930s","1920s"];
+$("#decadeTags").innerHTML=`<span class="t-label">Decade</span>`+DECADES.map(d=>`<button class="tag-btn${d===decadeFilter?" active":""}" data-d="${d}" type="button">${d==="all"?"All":d}</button>`).join("");
+const GENRES=["all"].concat(Array.from(new Set(data.map(m=>m.genre))).sort());
+$("#genreTags").innerHTML=`<span class="t-label">Genre</span>`+GENRES.map(g=>`<button class="tag-btn${g===genreFilter?" active":""}" data-g="${g}" type="button">${g==="all"?"All":g}</button>`).join("");
+function syncTags(){
+  document.querySelectorAll("#decadeTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.d===decadeFilter));
+  document.querySelectorAll("#genreTags .tag-btn").forEach(p=>p.classList.toggle("active",p.dataset.g===genreFilter));
+}
+$("#decadeTags").addEventListener("click",e=>{
+  const b=e.target.closest("[data-d]"); if(!b)return;
+  decadeFilter=b.dataset.d; syncTags(); render();
+});
+$("#genreTags").addEventListener("click",e=>{
+  const b=e.target.closest("[data-g]"); if(!b)return;
+  genreFilter=b.dataset.g; syncTags(); render();
+});
+if(params.get("q"))$("#q").value=params.get("q");
+if(params.get("view")==="fav")$("#view").value="fav";
+function syncURL(){
+  const p=new URLSearchParams();
+  if(genreFilter!=="all")p.set("genre",genreFilter);
+  if(decadeFilter!=="all")p.set("decade",decadeFilter);
+  if($("#q").value.trim())p.set("q",$("#q").value.trim());
+  if($("#view").value==="fav")p.set("view","fav");
+  const qs=p.toString();
+  history.replaceState(null,"","archive.html"+(qs?"?"+qs:""));
+}
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const sort=$("#sort").value, view=$("#view").value;
+  let list=data.filter(m=>{
+    if(decadeFilter!=="all"&&decadeOf(m.year)!==decadeFilter)return false;
+    if(genreFilter!=="all"&&m.genre!==genreFilter)return false;
+    if(view==="fav"&&!OGFavs.has(m.tt))return false;
+    if(q&&!(m.title.toLowerCase().includes(q)||m.director.toLowerCase().includes(q)||String(m.year).includes(q)))return false;
+    return true;
+  });
+  if(sort==="new")list.sort((a,b)=>b.year-a.year);
+  if(sort==="old")list.sort((a,b)=>a.year-b.year);
+  if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
+  $("#countLine").innerHTML=`Showing <strong>${list.length}</strong> of ${data.length} winners${view==="fav"?" in your watchlist":""}${genreFilter!=="all"?" &middot; "+genreFilter:""}${decadeFilter!=="all"?" &middot; "+decadeFilter:""}`;
+  const active=genreFilter!=="all"||decadeFilter!=="all"||view==="fav"||q;
+  $("#activeFilter").classList.toggle("show",!!active);
+  if(active){
+    const parts=[];
+    if(genreFilter!=="all")parts.push(genreFilter);
+    if(decadeFilter!=="all")parts.push(decadeFilter);
+    if(view==="fav")parts.push("watchlist");
+    if(q)parts.push("\u201c"+q+"\u201d");
+    $("#activeFilterText").textContent="Filtered: "+parts.join(" &middot; ");
+  }
+  if(!list.length){
+    $("#chapters").innerHTML=`<div class="empty" style="margin-top:30px"><h4>Nothing matches</h4><p>Try a different search, or clear the decade and genre filters.</p></div>`;
+    syncURL(); return;
+  }
+  if(sort==="az"){
+    $("#chapters").innerHTML=`<div class="chapter"><div class="film-grid">${list.map(filmCardHTML).join("")}</div></div>`;
+    syncURL(); return;
+  }
+  const groups={};
+  list.forEach(m=>{const d=decadeOf(m.year); (groups[d]=groups[d]||[]).push(m)});
+  const order=Object.keys(groups).sort((a,b)=>sort==="new"?parseInt(b)-parseInt(a):parseInt(a)-parseInt(b));
+  $("#chapters").innerHTML=order.map(d=>`
+    <section class="chapter">
+      <div class="chapter-head"><h3>The ${d}</h3><span class="c-note">${CHAPTER_NOTES[d]||""}</span><span class="c-count">${groups[d].length} winner${groups[d].length===1?"":"s"}</span></div>
+      <div class="film-grid">${groups[d].map(filmCardHTML).join("")}</div>
+    </section>`).join("");
+  syncURL();
+}
+window.__archiveRender=render;
+$("#q").addEventListener("input",render);
+$("#sort").addEventListener("change",render);
+$("#view").addEventListener("change",render);
+$("#clearFilters").addEventListener("click",()=>{
+  genreFilter="all"; decadeFilter="all"; $("#q").value=""; $("#view").value="all"; $("#sort").value="new"; syncTags(); render();
+});
+$("#chapters").addEventListener("click",e=>{
+  if(e.target.closest("[data-fav]"))return;
+  const card=e.target.closest(".film"); if(card)window.location.href="film.html?tt="+card.dataset.tt;
+});
+$("#chapters").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".film"); if(c)window.location.href="film.html?tt="+c.dataset.tt;}});
+render();
+</script>
+
+</body>
+</html>
